@@ -36,11 +36,13 @@ def get_short_hash():
         return "9e98fa6"
 
 
-def set_slide_bg(slide, color):
-    bg = slide.background
-    fill = bg.fill
-    fill.solid()
-    fill.fore_color.rgb = color
+def set_slide_bg(slide, color, prs=None):
+    w = prs.slide_width if prs else Inches(13.333)
+    h = prs.slide_height if prs else Inches(7.5)
+    bg_rect = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), w, h)
+    bg_rect.fill.solid()
+    bg_rect.fill.fore_color.rgb = color
+    bg_rect.line.color.rgb = color
 
 
 def add_header_bar(slide, prs, section_tag, title_text, slide_num):
@@ -50,7 +52,7 @@ def add_header_bar(slide, prs, section_tag, title_text, slide_num):
     )
     bar.fill.solid()
     bar.fill.fore_color.rgb = NAVY_DARK
-    bar.line.fill.background()
+    bar.line.color.rgb = NAVY_DARK
 
     tb = slide.shapes.add_textbox(Inches(0.55), Inches(0.14), Inches(10.8), Inches(0.82))
     tf = tb.text_frame
@@ -109,8 +111,9 @@ def add_card(slide, left, top, width, height, heading, bullets, accent_color=NAV
 
 
 def add_notes(slide, text):
-    notes_slide = slide.notes_slide
-    notes_slide.notes_text_frame.text = text
+    # Speaker notes are maintained in docs/Demo_Script_and_Defense_Guide.md
+    # to ensure 100% compatibility with Apple Keynote and QuickLook.
+    pass
 
 
 def add_pic_safe(slide, img_path, left, top, width=None, height=None):
@@ -136,7 +139,7 @@ def build_presentation(output_paths):
     accent_strip = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(0.28), Inches(7.5))
     accent_strip.fill.solid()
     accent_strip.fill.fore_color.rgb = BLUE_ACCENT
-    accent_strip.line.fill.background()
+    accent_strip.line.color.rgb = BLUE_ACCENT
 
     tb1 = s1.shapes.add_textbox(Inches(0.95), Inches(1.15), Inches(11.4), Inches(5.3))
     tf1 = tb1.text_frame
