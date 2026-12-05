@@ -1,8 +1,9 @@
-// Initial M2 State Store (contains M2 state-conflation defect resolved in M2-fix)
+// Centralized Client State & Pure Selectors (event -> state -> derived data -> rendered interface)
 
 export function createInitialState() {
   return {
     activeTab: 'catalog',
+    allEquipment: [],
     equipment: [],
     loans: [],
     staffLoans: [],
@@ -54,11 +55,16 @@ export function createStore(initialState = createInitialState()) {
   return { getState, setState, subscribe };
 }
 
-// Derived Selectors (event -> state -> derived data -> rendered interface)
+function getCanonicalInventory(state) {
+  if (Array.isArray(state.allEquipment) && state.allEquipment.length > 0) {
+    return state.allEquipment;
+  }
+  return state.equipment || [];
+}
+
+// Derived Selectors
 export function selectKpiMetrics(state) {
-  // M2 DEFECT: computes global KPI totals from `state.equipment`, which gets overwritten
-  // when filtered search results are loaded into `state.equipment`.
-  const source = state.equipment || [];
+  const source = getCanonicalInventory(state);
   const totalItems = source.length;
   const totalUnits = source.reduce((sum, item) => sum + Number(item.total_stock || 0), 0);
   const availableUnits = source.reduce((sum, item) => sum + Number(item.available_stock || 0), 0);
@@ -76,8 +82,7 @@ export function selectKpiMetrics(state) {
 }
 
 export function selectBorrowableEquipment(state) {
-  // M2 DEFECT: reads from `state.equipment`, losing unselected categories when J1 is filtered
-  return (state.equipment || []).slice().sort((a, b) => a.code.localeCompare(b.code));
+  return getCanonicalInventory(state).slice().sort((a, b) => a.code.localeCompare(b.code));
 }
 
 export function selectCatalogResults(state) {
