@@ -11,6 +11,9 @@ const server = app.listen(PORT, () => {
 
 function shutdown(signal) {
   console.log(`\n[LabGear Hub] Received ${signal}. Closing HTTP server and SQLite connection...`);
+  if (typeof server.closeAllConnections === 'function') {
+    server.closeAllConnections();
+  }
   server.close(() => {
     app.closeDatabase();
     process.exit(0);

@@ -135,7 +135,7 @@ export function renderCatalogView(state) {
           </div>
 
           <div>
-            <div class="stock-box" style="margin-bottom: 0.7rem;">
+            <div class="stock-box">
               <span class="stock-numbers">Available: ${item.available_stock} / ${item.total_stock}</span>
               <span class="${stockClass}">${stockLabel}</span>
             </div>
@@ -184,7 +184,7 @@ export function renderEquipmentModal(state) {
   `;
   document.getElementById('modal-equip-title').textContent = item.name;
   document.getElementById('modal-equip-body').innerHTML = `
-    <p style="margin: 0; color: var(--slate-700);">${escapeHtml(item.description)}</p>
+    <p class="modal-desc">${escapeHtml(item.description)}</p>
     <dl class="detail-dl">
       <div>
         <dt>Laboratory Location</dt>
@@ -204,8 +204,8 @@ export function renderEquipmentModal(state) {
       </div>
     </dl>
     <div>
-      <strong style="font-size: 0.85rem; color: var(--navy-900);">Technical Specifications:</strong>
-      <p style="margin: 0.3rem 0 0; font-size: 0.88rem; color: var(--slate-700);">${escapeHtml(item.specs)}</p>
+      <strong class="modal-spec-label">Technical Specifications:</strong>
+      <p class="modal-spec-text">${escapeHtml(item.specs)}</p>
     </div>
   `;
 
@@ -242,19 +242,19 @@ export function renderSelectedEquipmentPreview(state, selectedId) {
   const found = pool.find((e) => String(e.id) === String(selectedId));
 
   if (!found) {
-    previewEl.innerHTML = '<p class="muted-text" style="margin:0;">Select a hardware item to inspect its real-time bench availability here.</p>';
+    previewEl.innerHTML = '<p class="muted-text no-margin">Select a hardware item to inspect its real-time bench availability here.</p>';
     return;
   }
 
   previewEl.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+    <div class="preview-header">
       <strong>${escapeHtml(found.code)}</strong>
       <span class="${found.available_stock > 0 ? 'badge badge-instock' : 'badge badge-outstock'}">
         ${found.available_stock} / ${found.total_stock} Available
       </span>
     </div>
-    <div style="font-weight:700; color:var(--navy-900); margin-bottom:0.25rem;">${escapeHtml(found.name)}</div>
-    <div style="color:var(--slate-600); font-size:0.82rem;">Location: ${escapeHtml(found.lab_room)} • ${escapeHtml(found.specs)}</div>
+    <div class="preview-title">${escapeHtml(found.name)}</div>
+    <div class="preview-meta">Location: ${escapeHtml(found.lab_room)} • ${escapeHtml(found.specs)}</div>
   `;
 }
 
@@ -267,7 +267,7 @@ export function renderPublicLoansTable(state) {
 
   if (loans.length === 0) {
     container.innerHTML = `
-      <div style="padding: 2rem; text-align: center;">
+      <div class="empty-cell-box">
         <strong>No loan records matched your filter criteria.</strong>
       </div>
     `;
@@ -347,7 +347,7 @@ export function renderStaffView(state) {
 
   if (staffLoans.length === 0) {
     loansList.innerHTML = `
-      <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+      <div class="card full-span-empty">
         <strong>No loan requests currently in the "${escapeHtml(state.staffStatusFilter)}" queue.</strong>
       </div>
     `;
@@ -420,7 +420,7 @@ export function renderStaffView(state) {
 
             <div>
               <span class="equip-code">${escapeHtml(loan.equipment_code)}</span>
-              <h4 style="margin: 0.3rem 0 0.15rem; color: var(--navy-900);">${escapeHtml(loan.equipment_name)}</h4>
+              <h4 class="loan-equip-heading">${escapeHtml(loan.equipment_name)}</h4>
               <small class="muted-text">${escapeHtml(loan.lab_room)} • Current Stock: ${loan.equipment_available_stock} / ${loan.equipment_total_stock}</small>
             </div>
 
@@ -443,7 +443,7 @@ export function renderStaffView(state) {
               </div>
             </div>
 
-            ${loan.purpose ? `<p style="margin:0; font-size:0.83rem; color:var(--slate-700);"><strong>Purpose:</strong> ${escapeHtml(loan.purpose)}</p>` : ''}
+            ${loan.purpose ? `<p class="loan-purpose-line"><strong>Purpose:</strong> ${escapeHtml(loan.purpose)}</p>` : ''}
 
             <div class="form-field">
               <label for="${noteInputId}">Technician Handover / Review Note</label>
@@ -495,7 +495,7 @@ export function renderStaffInventoryTable(state) {
             <td>${escapeHtml(item.lab_room)}</td>
             <td>${escapeHtml(item.condition_status)}</td>
             <td><strong>${item.available_stock} / ${item.total_stock}</strong></td>
-            <td style="white-space: nowrap;">
+            <td class="nowrap-cell">
               <button
                 type="button"
                 class="btn btn-secondary btn-sm"

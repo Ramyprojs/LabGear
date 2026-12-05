@@ -581,6 +581,71 @@ textarea[aria-invalid="true"] {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.modal-desc {
+  margin: 0;
+  color: var(--slate-700);
+}
+
+.modal-spec-label {
+  font-size: 0.85rem;
+  color: var(--navy-900);
+}
+
+.modal-spec-text {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  color: var(--slate-700);
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.preview-title {
+  font-weight: 700;
+  color: var(--navy-900);
+  margin-bottom: 0.25rem;
+}
+
+.preview-meta {
+  color: var(--slate-600);
+  font-size: 0.82rem;
+}
+
+.empty-cell-box {
+  padding: 2rem;
+  text-align: center;
+}
+
+.full-span-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+}
+
+.loan-equip-heading {
+  margin: 0.3rem 0 0.15rem;
+  color: var(--navy-900);
+}
+
+.loan-purpose-line {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--slate-700);
+}
+
+.nowrap-cell {
+  white-space: nowrap;
+}
+
+.no-margin {
+  margin: 0;
 }
 
 .stock-numbers {
