@@ -1,0 +1,162 @@
+=== STEP 1: GET /api/loans?status=Pending ===
+>>> REQUEST: GET /api/loans?status=Pending HTTP/1.1
+Host: localhost
+Accept: application/json
+
+<<< RESPONSE: HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+[
+  {
+    "id": 10,
+    "equipment_id": 1,
+    "equipment_code": "EMB-001",
+    "equipment_name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+    "equipment_category": "Embedded Systems",
+    "lab_room": "Lab B204",
+    "equipment_available_stock": 8,
+    "equipment_total_stock": 10,
+    "student_name": "Youssef Basem Badie",
+    "student_id": "240919",
+    "university_email": "youssef.bassem1@msa.edu.eg",
+    "course_code": "CSE362c",
+    "quantity": 2,
+    "expected_return_date": "2026-12-12",
+    "purpose": "ESP32 BLE mesh packet latency measurement",
+    "status": "Pending",
+    "staff_note": "",
+    "reviewed_by": null,
+    "created_at": "2026-12-05T21:17:12Z",
+    "updated_at": "2026-12-05T21:17:12Z"
+  },
+  {
+    "id": 2,
+    "equipment_id": 5,
+    "equipment_code": "ELC-001",
+    "equipment_name": "Rigol DS1054Z 4-Channel Digital Oscilloscope",
+    "equipment_category": "Electronics",
+    "lab_room": "Lab C110",
+    "equipment_available_stock": 6,
+    "equipment_total_stock": 6,
+    "student_name": "Youssef Basem Badie",
+    "student_id": "240919",
+    "university_email": "youssef.bassem1@msa.edu.eg",
+    "course_code": "CSE362c",
+    "quantity": 1,
+    "expected_return_date": "2026-12-10",
+    "purpose": "PWM motor driver waveform verification before lab demo",
+    "status": "Pending",
+    "staff_note": "",
+    "reviewed_by": null,
+    "created_at": "2026-12-05T21:17:02Z",
+    "updated_at": "2026-12-05T21:17:02Z"
+  },
+  {
+    "id": 1,
+    "equipment_id": 1,
+    "equipment_code": "EMB-001",
+    "equipment_name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+    "equipment_category": "Embedded Systems",
+    "lab_room": "Lab B204",
+    "equipment_available_stock": 8,
+    "equipment_total_stock": 10,
+    "student_name": "Ramy Emad Adel",
+    "student_id": "241897",
+    "university_email": "ramy.emad1@msa.edu.eg",
+    "course_code": "CSE5531",
+    "quantity": 1,
+    "expected_return_date": "2026-12-12",
+    "purpose": "BLE telemetry gateway integration test for Lab 6 assignment",
+    "status": "Pending",
+    "staff_note": "",
+    "reviewed_by": null,
+    "created_at": "2026-12-05T21:17:02Z",
+    "updated_at": "2026-12-05T21:17:02Z"
+  }
+]
+
+=== STEP 2: PATCH /api/loans/1/status (Pending -> Checked Out) ===
+>>> REQUEST: PATCH /api/loans/1/status HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer bf6ce54914204931...[REDACTED]
+
+{
+  "status": "Checked Out",
+  "staffNote": "Issued kit #04 in Lab B204"
+}
+
+<<< RESPONSE: HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "loan": {
+    "id": 1,
+    "equipment_id": 1,
+    "equipment_code": "EMB-001",
+    "equipment_name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+    "equipment_category": "Embedded Systems",
+    "lab_room": "Lab B204",
+    "equipment_available_stock": 7,
+    "equipment_total_stock": 10,
+    "student_name": "Ramy Emad Adel",
+    "student_id": "241897",
+    "university_email": "ramy.emad1@msa.edu.eg",
+    "course_code": "CSE5531",
+    "quantity": 1,
+    "expected_return_date": "2026-12-12",
+    "purpose": "BLE telemetry gateway integration test for Lab 6 assignment",
+    "status": "Checked Out",
+    "staff_note": "Issued kit #04 in Lab B204",
+    "reviewed_by": "tech.b204",
+    "created_at": "2026-12-05T21:17:02Z",
+    "updated_at": "2026-12-05T21:17:12Z"
+  },
+  "equipment": {
+    "id": 1,
+    "code": "EMB-001",
+    "name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+    "category": "Embedded Systems",
+    "lab_room": "Lab B204",
+    "specs": "Dual-core XTensa LX7 @ 240 MHz, 8 MB PSRAM, 16 MB Flash, Wi-Fi 802.11b/g/n, BLE 5.0, USB-C cable, 830-tie breadboard",
+    "description": "Complete IoT & embedded microcontroller kit for wireless sensor nodes, RTOS labs, and graduation project prototypes. Includes protective antistatic case, breadboard, and jumper wire bundle.",
+    "condition_status": "Operational",
+    "total_stock": 10,
+    "available_stock": 7,
+    "created_at": "2026-12-05T21:17:02Z",
+    "updated_at": "2026-12-05T21:17:12Z"
+  }
+}
+
+=== STEP 3: BUSINESS RULE GUARD (Returned -> Checked Out => HTTP 409 Conflict) ===
+>>> REQUEST: PATCH /api/loans/8/status HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer bf6ce54914204931...[REDACTED]
+
+{
+  "status": "Checked Out"
+}
+
+<<< RESPONSE: HTTP/1.1 409 Conflict
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "error": "Conflict",
+  "code": "INVALID_STATE_TRANSITION",
+  "message": "Invalid loan status transition from 'Returned' to 'Checked Out'. Allowed lifecycle: Pending -> Checked Out -> Returned, or Pending -> Rejected."
+}

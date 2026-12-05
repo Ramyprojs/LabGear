@@ -1,0 +1,149 @@
+================================================================================
+LABGEAR HUB — PERSISTENCE ACROSS NORMAL SERVER RESTART PROOF (JOURNEY J2)
+================================================================================
+Step 1: Spawned Node.js Express Server Process #1 (OS PID: 29202)
+
+>>> REQUEST: POST /api/loans HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+
+{
+  "studentName": "Ramy Emad Adel",
+  "studentId": "241897",
+  "universityEmail": "ramy.emad1@msa.edu.eg",
+  "courseCode": "CSE5531",
+  "equipmentId": 1,
+  "quantity": 1,
+  "expectedReturnDate": "2026-12-12",
+  "purpose": "Cross-restart SQLite persistence proof record"
+}
+
+<<< RESPONSE: HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "id": 10,
+  "equipment_id": 1,
+  "equipment_code": "EMB-001",
+  "equipment_name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+  "equipment_category": "Embedded Systems",
+  "lab_room": "Lab B204",
+  "equipment_available_stock": 8,
+  "equipment_total_stock": 10,
+  "student_name": "Ramy Emad Adel",
+  "student_id": "241897",
+  "university_email": "ramy.emad1@msa.edu.eg",
+  "course_code": "CSE5531",
+  "quantity": 1,
+  "expected_return_date": "2026-12-12",
+  "purpose": "Cross-restart SQLite persistence proof record",
+  "status": "Pending",
+  "staff_note": "",
+  "reviewed_by": null,
+  "created_at": "2026-12-05T21:17:25Z",
+  "updated_at": "2026-12-05T21:17:25Z"
+}
+
+--- SQLite Query BEFORE Server Shutdown (SELECT * FROM loans WHERE id = 10) ---
+{
+  "id": 10,
+  "equipment_id": 1,
+  "student_name": "Ramy Emad Adel",
+  "student_id": "241897",
+  "course_code": "CSE5531",
+  "quantity": 1,
+  "status": "Pending",
+  "purpose": "Cross-restart SQLite persistence proof record"
+}
+
+--- GET /api/loans/:id BEFORE Server Shutdown ---
+>>> REQUEST: GET /api/loans/10 HTTP/1.1
+Host: localhost
+Accept: application/json
+
+<<< RESPONSE: HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "id": 10,
+  "equipment_id": 1,
+  "equipment_code": "EMB-001",
+  "equipment_name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+  "equipment_category": "Embedded Systems",
+  "lab_room": "Lab B204",
+  "equipment_available_stock": 8,
+  "equipment_total_stock": 10,
+  "student_name": "Ramy Emad Adel",
+  "student_id": "241897",
+  "university_email": "ramy.emad1@msa.edu.eg",
+  "course_code": "CSE5531",
+  "quantity": 1,
+  "expected_return_date": "2026-12-12",
+  "purpose": "Cross-restart SQLite persistence proof record",
+  "status": "Pending",
+  "staff_note": "",
+  "reviewed_by": null,
+  "created_at": "2026-12-05T21:17:25Z",
+  "updated_at": "2026-12-05T21:17:25Z"
+}
+
+Step 2: Sent SIGTERM to Process #1 (PID 29202) -> Process exited cleanly.
+Step 3: Spawned Fresh Node.js Express Server Process #2 (New OS PID: 29206)
+
+--- SQLite Query AFTER Server Restart (SELECT * FROM loans WHERE id = 10) ---
+{
+  "id": 10,
+  "equipment_id": 1,
+  "student_name": "Ramy Emad Adel",
+  "student_id": "241897",
+  "course_code": "CSE5531",
+  "quantity": 1,
+  "status": "Pending",
+  "purpose": "Cross-restart SQLite persistence proof record"
+}
+
+--- GET /api/loans/:id AFTER Server Restart ---
+>>> REQUEST: GET /api/loans/10 HTTP/1.1
+Host: localhost
+Accept: application/json
+
+<<< RESPONSE: HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "id": 10,
+  "equipment_id": 1,
+  "equipment_code": "EMB-001",
+  "equipment_name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+  "equipment_category": "Embedded Systems",
+  "lab_room": "Lab B204",
+  "equipment_available_stock": 8,
+  "equipment_total_stock": 10,
+  "student_name": "Ramy Emad Adel",
+  "student_id": "241897",
+  "university_email": "ramy.emad1@msa.edu.eg",
+  "course_code": "CSE5531",
+  "quantity": 1,
+  "expected_return_date": "2026-12-12",
+  "purpose": "Cross-restart SQLite persistence proof record",
+  "status": "Pending",
+  "staff_note": "",
+  "reviewed_by": null,
+  "created_at": "2026-12-05T21:17:25Z",
+  "updated_at": "2026-12-05T21:17:25Z"
+}
+
+VERIFICATION RESULT: PASS (PID 29202 -> PID 29206, Loan #10 persisted identically on disk).

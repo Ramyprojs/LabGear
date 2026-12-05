@@ -1,0 +1,109 @@
+=== CREATE EQUIPMENT (POST /api/equipment) ===
+>>> REQUEST: POST /api/equipment HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer bf6ce54914204931...[REDACTED]
+
+{
+  "code": "ROB-009",
+  "name": "Dynamixel AX-12A Smart Servo Kit",
+  "category": "Robotics",
+  "labRoom": "Lab D102",
+  "specs": "6x AX-12A actuators, U2D2 USB serial bus controller, 12V SMPS",
+  "description": "Robotic manipulator joint kit.",
+  "conditionStatus": "Operational",
+  "totalStock": 4
+}
+
+<<< RESPONSE: HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "id": 12,
+  "code": "ROB-009",
+  "name": "Dynamixel AX-12A Smart Servo Kit",
+  "category": "Robotics",
+  "lab_room": "Lab D102",
+  "specs": "6x AX-12A actuators, U2D2 USB serial bus controller, 12V SMPS",
+  "description": "Robotic manipulator joint kit.",
+  "condition_status": "Operational",
+  "total_stock": 4,
+  "available_stock": 4,
+  "created_at": "2026-12-05T21:17:12Z",
+  "updated_at": "2026-12-05T21:17:12Z"
+}
+
+=== UPDATE EQUIPMENT (PATCH /api/equipment/:id) ===
+>>> REQUEST: PATCH /api/equipment/12 HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer bf6ce54914204931...[REDACTED]
+
+{
+  "totalStock": 6
+}
+
+<<< RESPONSE: HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "id": 12,
+  "code": "ROB-009",
+  "name": "Dynamixel AX-12A Smart Servo Kit",
+  "category": "Robotics",
+  "lab_room": "Lab D102",
+  "specs": "6x AX-12A actuators, U2D2 USB serial bus controller, 12V SMPS",
+  "description": "Robotic manipulator joint kit.",
+  "condition_status": "Operational",
+  "total_stock": 6,
+  "available_stock": 6,
+  "created_at": "2026-12-05T21:17:12Z",
+  "updated_at": "2026-12-05T21:17:12Z"
+}
+
+=== DELETE EQUIPMENT (DELETE /api/equipment/:id) ===
+>>> REQUEST: DELETE /api/equipment/12 HTTP/1.1
+Host: localhost
+Accept: application/json
+Authorization: Bearer bf6ce54914204931...[REDACTED]
+
+<<< RESPONSE: HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "deletedId": 12,
+  "code": "ROB-009",
+  "message": "Equipment 'Dynamixel AX-12A Smart Servo Kit' (ROB-009) deleted."
+}
+
+=== DELETE ARCHIVED LOAN (DELETE /api/loans/:id) ===
+>>> REQUEST: DELETE /api/loans/9 HTTP/1.1
+Host: localhost
+Accept: application/json
+Authorization: Bearer bf6ce54914204931...[REDACTED]
+
+<<< RESPONSE: HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "deletedId": 9,
+  "message": "Loan record #9 deleted successfully."
+}

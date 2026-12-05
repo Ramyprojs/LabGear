@@ -1,0 +1,160 @@
+================================================================================
+SERVER-SIDE NEGATIVE VALIDATION EVIDENCE (BYPASSING BROWSER CHECKS)
+================================================================================
+SQLite loans table row count BEFORE negative tests: 10
+
+--- Case 1: Missing Required Fields (Expected HTTP 400 Bad Request) ---
+>>> REQUEST: POST /api/loans HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+
+{
+  "studentName": "Ramy Emad Adel"
+}
+
+<<< RESPONSE: HTTP/1.1 400 Bad Request
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "error": "BadRequest",
+  "code": "MISSING_REQUIRED_FIELDS",
+  "message": "One or more required loan fields are missing.",
+  "details": [
+    {
+      "field": "equipmentId",
+      "message": "Equipment item selection is required."
+    },
+    {
+      "field": "studentId",
+      "message": "Student ID is required."
+    },
+    {
+      "field": "universityEmail",
+      "message": "University Email is required."
+    },
+    {
+      "field": "courseCode",
+      "message": "Course Code is required."
+    },
+    {
+      "field": "quantity",
+      "message": "Requested Quantity is required."
+    },
+    {
+      "field": "expectedReturnDate",
+      "message": "Expected Return Date is required."
+    }
+  ]
+}
+
+--- Case 2: Invalid 6-Digit Student ID (Expected HTTP 422 Unprocessable Entity) ---
+>>> REQUEST: POST /api/loans HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+
+{
+  "studentName": "Ramy Emad Adel",
+  "studentId": "24AB",
+  "universityEmail": "ramy.emad1@msa.edu.eg",
+  "courseCode": "CSE5531",
+  "equipmentId": 1,
+  "quantity": 1,
+  "expectedReturnDate": "2026-12-10"
+}
+
+<<< RESPONSE: HTTP/1.1 422 Unprocessable Entity
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "error": "ValidationError",
+  "code": "INVALID_FIELD_VALUES",
+  "message": "Student ID must be an exact 6-digit university ID (e.g., 241897).",
+  "details": [
+    {
+      "field": "studentId",
+      "message": "Student ID must be an exact 6-digit university ID (e.g., 241897)."
+    }
+  ]
+}
+
+--- Case 3: Past Expected Return Date (Expected HTTP 422 Unprocessable Entity) ---
+>>> REQUEST: POST /api/loans HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+
+{
+  "studentName": "Ramy Emad Adel",
+  "studentId": "241897",
+  "universityEmail": "ramy.emad1@msa.edu.eg",
+  "courseCode": "CSE5531",
+  "equipmentId": 1,
+  "quantity": 1,
+  "expectedReturnDate": "2022-10-15"
+}
+
+<<< RESPONSE: HTTP/1.1 422 Unprocessable Entity
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "error": "ValidationError",
+  "code": "INVALID_FIELD_VALUES",
+  "message": "Expected Return Date must be in the future (at least tomorrow).",
+  "details": [
+    {
+      "field": "expectedReturnDate",
+      "message": "Expected Return Date must be in the future (at least tomorrow)."
+    }
+  ]
+}
+
+--- Case 4: Quantity Exceeding available_stock (Expected HTTP 422 Unprocessable Entity) ---
+>>> REQUEST: POST /api/loans HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+
+{
+  "studentName": "Ramy Emad Adel",
+  "studentId": "241897",
+  "universityEmail": "ramy.emad1@msa.edu.eg",
+  "courseCode": "CSE5531",
+  "equipmentId": 1,
+  "quantity": 99,
+  "expectedReturnDate": "2026-12-10"
+}
+
+<<< RESPONSE: HTTP/1.1 422 Unprocessable Entity
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "error": "ValidationError",
+  "code": "INSUFFICIENT_STOCK",
+  "message": "Requested quantity (99) exceeds currently available stock (8) for 'ESP32-S3 DevKitC Wi-Fi & BLE Kit'.",
+  "details": [
+    {
+      "field": "quantity",
+      "message": "Maximum requestable quantity for 'ESP32-S3 DevKitC Wi-Fi & BLE Kit' is 8."
+    }
+  ]
+}
+
+SQLite loans table row count AFTER all negative tests: 10 (0 rows added/modified — PASS)

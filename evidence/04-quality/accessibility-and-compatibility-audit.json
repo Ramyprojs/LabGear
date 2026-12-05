@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-05T21:17:16.689Z",
+  "totalAuditedControls": 24,
+  "unlabeledControlsCount": 0,
+  "unlabeledControls": [],
+  "landmarksVerified": {
+    "skipLink": true,
+    "bannerHeader": true,
+    "labeledNav": true,
+    "mainContent": true,
+    "modalDialog": false,
+    "contentinfoFooter": true,
+    "ariaLiveRegionsCount": 7
+  },
+  "responsiveBreakpointsVerified": {
+    "focusVisibleRule": true,
+    "tablet960MediaQuery": true,
+    "mobile640MediaQuery": true,
+    "desktopAutoFillGrid": true
+  },
+  "allChecksPassed": true
+}

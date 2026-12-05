@@ -1,0 +1,118 @@
+
+> labgear-hub@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: LabGear Hub Cross-Layer API, Journeys J1-J3, Persistence & Security Suite
+    # Subtest: J1.1 returns seeded equipment catalog with HTTP 200 and valid stock invariants
+    ok 1 - J1.1 returns seeded equipment catalog with HTTP 200 and valid stock invariants
+      ---
+      duration_ms: 7.732583
+      type: 'test'
+      ...
+    # Subtest: J1.2 filters catalog via GET /api/equipment?category=Embedded&inStock=true&q=ESP32
+    ok 2 - J1.2 filters catalog via GET /api/equipment?category=Embedded&inStock=true&q=ESP32
+      ---
+      duration_ms: 2.556041
+      type: 'test'
+      ...
+    # Subtest: J1.3 returns controlled empty array when search matches zero hardware kits
+    ok 3 - J1.3 returns controlled empty array when search matches zero hardware kits
+      ---
+      duration_ms: 2.163042
+      type: 'test'
+      ...
+    # Subtest: J1.4 inspects single equipment item detail and returns 404 for unknown ID
+    ok 4 - J1.4 inspects single equipment item detail and returns 404 for unknown ID
+      ---
+      duration_ms: 2.559667
+      type: 'test'
+      ...
+    # Subtest: J2.1 creates a valid persistent Pending loan and returns HTTP 201 Created
+    ok 5 - J2.1 creates a valid persistent Pending loan and returns HTTP 201 Created
+      ---
+      duration_ms: 17768.690625
+      type: 'test'
+      ...
+    # Subtest: J2.2 rejects missing required fields, invalid 6-digit Student ID, invalid dates, and excess stock without DB mutation
+    ok 6 - J2.2 rejects missing required fields, invalid 6-digit Student ID, invalid dates, and excess stock without DB mutation
+      ---
+      duration_ms: 8.094458
+      type: 'test'
+      ...
+    # Subtest: J2.3 persists newly created loan records across full HTTP server & SQLite connection restart
+    ok 7 - J2.3 persists newly created loan records across full HTTP server & SQLite connection restart
+      ---
+      duration_ms: 1260.237958
+      type: 'test'
+      ...
+    # Subtest: SEC.1 enforces 401 Unauthorized for unauthenticated requests and 403 Forbidden for student role
+    ok 8 - SEC.1 enforces 401 Unauthorized for unauthenticated requests and 403 Forbidden for student role
+      ---
+      duration_ms: 43.46375
+      type: 'test'
+      ...
+    # Subtest: J3.1 allows authorized Lab Staff to approve checkout and atomically decrements/increments available_stock
+    ok 9 - J3.1 allows authorized Lab Staff to approve checkout and atomically decrements/increments available_stock
+      ---
+      duration_ms: 30.081458
+      type: 'test'
+      ...
+    # Subtest: J3.2 Business-Rule Test: blocks invalid lifecycle transitions and concurrent stock over-allocation with HTTP 409
+    ok 10 - J3.2 Business-Rule Test: blocks invalid lifecycle transitions and concurrent stock over-allocation with HTTP 409
+      ---
+      duration_ms: 6.062958
+      type: 'test'
+      ...
+    # Subtest: J3.3 completes full CRUD lifecycle on Equipment and Loans with referential guardrails
+    ok 11 - J3.3 completes full CRUD lifecycle on Equipment and Loans with referential guardrails
+      ---
+      duration_ms: 3.692958
+      type: 'test'
+      ...
+    # Subtest: SEC.2 verifies XSS blocking, SQL injection parameterization, scrypt hashing, and security headers
+    ok 12 - SEC.2 verifies XSS blocking, SQL injection parameterization, scrypt hashing, and security headers
+      ---
+      duration_ms: 3.693083
+      type: 'test'
+      ...
+    1..12
+ok 1 - LabGear Hub Cross-Layer API, Journeys J1-J3, Persistence & Security Suite
+  ---
+  duration_ms: 19160.077
+  type: 'suite'
+  ...
+# Subtest: Modular ES6 Client State, Derived Selectors & M2 Defect Regression Suite
+    # Subtest: M2.1 enforces unidirectional state updates and notifies subscribers
+    ok 1 - M2.1 enforces unidirectional state updates and notifies subscribers
+      ---
+      duration_ms: 2261.855916
+      type: 'test'
+      ...
+    # Subtest: M2.2 Regression Check: filtering J1 catalog results preserves global KPIs and J2 borrowable equipment list
+    ok 2 - M2.2 Regression Check: filtering J1 catalog results preserves global KPIs and J2 borrowable equipment list
+      ---
+      duration_ms: 13.128
+      type: 'test'
+      ...
+    # Subtest: M2.3 builds accurate query URLs and escapes untrusted HTML characters safely
+    ok 3 - M2.3 builds accurate query URLs and escapes untrusted HTML characters safely
+      ---
+      duration_ms: 2646.254291
+      type: 'test'
+      ...
+    1..3
+ok 2 - Modular ES6 Client State, Derived Selectors & M2 Defect Regression Suite
+  ---
+  duration_ms: 4922.248708
+  type: 'suite'
+  ...
+1..2
+# tests 15
+# suites 2
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19257.48975

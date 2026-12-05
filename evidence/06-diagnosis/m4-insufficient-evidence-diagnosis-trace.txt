@@ -1,0 +1,18 @@
+================================================================================
+M4 INSUFFICIENT-EVIDENCE DIAGNOSIS CASE — CROSS-LAYER EVIDENCE COLLECTION
+================================================================================
+Initial Ambiguous Evidence:
+  User reported only: "Loan #2 badge stayed Pending and red banner appeared when clicking Approve Checkout."
+
+Why Initial Evidence Is Insufficient:
+  Without HTTP status/payload, console trace, and SQLite state, 4 distinct root causes are indistinguishable:
+  - H1: Expired/missing Bearer token (HTTP 401) or student role token (HTTP 403)
+  - H2: Concurrent checkout depleted available_stock to 0 (HTTP 409 INSUFFICIENT_STOCK)
+  - H3: Stale tab attempting illegal transition (HTTP 409 INVALID_STATE_TRANSITION)
+  - H4: HTTP 200 succeeded & DB changed, but client render/refresh threw an error
+
+Collected Disambiguating Cross-Layer Evidence:
+  1. Network Trace: PATCH /api/loans/2/status -> HTTP 409 Conflict {"code":"INSUFFICIENT_STOCK"}
+  2. SQLite Query:  SELECT id, code, available_stock FROM equipment WHERE id = 5; -> available_stock = 0
+  3. SQLite Query:  SELECT id, status FROM loans WHERE id = 2; -> status = "Pending" (unchanged)
+  => Root cause isolated deterministically to H2 (concurrent stock depletion).

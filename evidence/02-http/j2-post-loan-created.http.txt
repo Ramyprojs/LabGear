@@ -1,0 +1,177 @@
+=== LABELED HTML FORM MARKUP (excerpt from public/index.html) ===
+<form id="loan-request-form" class="card form-card" novalidate>
+          <div id="loan-form-feedback" class="form-feedback" role="alert" hidden></div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="loan-student-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="loan-student-name"
+                name="studentName"
+                required
+                maxlength="100"
+                placeholder="e.g., Ramy Emad Adel"
+                aria-describedby="hint-student-name err-studentName"
+              />
+              <small id="hint-student-name" class="field-hint">Official university roster full name.</small>
+              <p id="err-studentName" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-student-id">Student ID (6 Digits) <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="loan-student-id"
+                name="studentId"
+                inputmode="numeric"
+                required
+                maxlength="6"
+                placeholder="e.g., 241897"
+                aria-describedby="hint-student-id err-studentId"
+              />
+              <small id="hint-student-id" class="field-hint">Exact 6-digit MSA University Student ID.</small>
+              <p id="err-studentId" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-email">University Email <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="loan-email"
+                name="universityEmail"
+                required
+                maxlength="120"
+                placeholder="e.g., ramy.emad1@msa.edu.eg"
+                aria-describedby="hint-email err-universityEmail"
+              />
+              <small id="hint-email" class="field-hint">Valid academic email for loan tracking.</small>
+              <p id="err-universityEmail" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-course-code">Course Code <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="loan-course-code"
+                name="courseCode"
+                required
+                maxlength="12"
+                placeholder="e.g., CSE5531 or CSE362c"
+                aria-describedby="hint-course err-courseCode"
+              />
+              <small id="hint-course" class="field-hint">Registered module code requiring the kit.</small>
+              <p id="err-courseCode" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field span-2">
+              <label for="loan-equipment-id">Equipment Item <span class="req" aria-hidden="true">*</span></label>
+              <select
+                id="loan-equipment-id"
+                name="equipmentId"
+                required
+                aria-describedby="hint-equipment err-equipmentId"
+              >
+                <option value="">-- Select available lab equipment --</option>
+              </select>
+              <small id="hint-equipment" class="field-hint">Shows real-time available stock per laboratory bench.</small>
+              <p id="err-equipmentId" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-quantity">Requested Quantity <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="number"
+                id="loan-quantity"
+                name="quantity"
+                min="1"
+                max="20"
+                value="1"
+                required
+                aria-describedby="hint-quantity err-quantity"
+              />
+              <small id="hint-quantity" class="field-hint">Must be at least 1 and within available stock.</small>
+              <p id="err-quantity" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-return-date">Expected Return Date <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="date"
+                id="loan-return-date"
+                name="expectedReturnDate"
+                required
+                aria-describedby="hint-return-date err-expectedReturnDate"
+              />
+              <small id="hint-return-date" class="field-hint">Future date within the 14-day maximum loan window.</small>
+              <p id="err-expectedReturnDate" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field span-2">
+              <label for="loan-purpose">Experiment / Project Purpose (Optional)</label>
+              <textarea
+                id="loan-purpose"
+                name="purpose"
+                rows="3"
+                maxlength="300"
+                placeholder="Briefly describe the lab assignment or graduation milestone..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" id="btn-submit-loan" class="btn btn-primary btn-lg">
+              Submit Loan Request
+            </button>
+            <button type="reset" id="btn-clear-loan-form" class="btn btn-secondary">
+              Clear Form
+            </button>
+          </div>
+        </form>
+
+=== LIVE HTTP POST /api/loans TRACE ===
+>>> REQUEST: POST /api/loans HTTP/1.1
+Host: localhost
+Accept: application/json
+Content-Type: application/json
+
+{
+  "studentName": "Youssef Basem Badie",
+  "studentId": "240919",
+  "universityEmail": "youssef.bassem1@msa.edu.eg",
+  "courseCode": "CSE362c",
+  "equipmentId": 1,
+  "quantity": 2,
+  "expectedReturnDate": "2026-12-12",
+  "purpose": "ESP32 BLE mesh packet latency measurement"
+}
+
+<<< RESPONSE: HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{
+  "id": 10,
+  "equipment_id": 1,
+  "equipment_code": "EMB-001",
+  "equipment_name": "ESP32-S3 DevKitC Wi-Fi & BLE Kit",
+  "equipment_category": "Embedded Systems",
+  "lab_room": "Lab B204",
+  "equipment_available_stock": 8,
+  "equipment_total_stock": 10,
+  "student_name": "Youssef Basem Badie",
+  "student_id": "240919",
+  "university_email": "youssef.bassem1@msa.edu.eg",
+  "course_code": "CSE362c",
+  "quantity": 2,
+  "expected_return_date": "2026-12-12",
+  "purpose": "ESP32 BLE mesh packet latency measurement",
+  "status": "Pending",
+  "staff_note": "",
+  "reviewed_by": null,
+  "created_at": "2026-12-05T21:17:12Z",
+  "updated_at": "2026-12-05T21:17:12Z"
+}
