@@ -22,6 +22,7 @@
       <nav class="primary-nav" aria-label="Primary sections">
         <a href="#section-catalog">Catalog (J1)</a>
         <a href="#section-loan-form">Request Loan (J2)</a>
+        <a href="#section-active-loans">Active / My Loans</a>
         <a href="#section-staff">Staff Review (J3)</a>
       </nav>
 
@@ -71,6 +72,10 @@
       <article class="metric-card">
         <span class="metric-label">Pending Loan Requests</span>
         <strong id="metric-pending" class="metric-value">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Currently Loaned Units</span>
+        <strong id="metric-loaned-units" class="metric-value">0</strong>
       </article>
     </section>
 
@@ -183,6 +188,48 @@
           <button id="loan-clear-btn" type="reset" class="btn btn-secondary">Clear Form</button>
         </div>
       </form>
+    </section>
+
+    <!-- Active / Student Loan Tracker -->
+    <section id="section-active-loans" class="panel" aria-labelledby="heading-active-loans">
+      <div class="panel-header">
+        <div>
+          <span class="journey-tag">Loan Tracker</span>
+          <h2 id="heading-active-loans">Currently Loaned Hardware &amp; My Loans</h2>
+          <p class="panel-desc">See which hardware kits are currently checked out across the laboratory, or look up your own loan requests by Student ID.</p>
+        </div>
+      </div>
+
+      <div id="tracker-banner" class="banner banner-info" role="status" aria-live="polite">
+        Showing all currently checked-out equipment across the lab. Sign in as a student or enter your 6-digit Student ID to view your personal loan history.
+      </div>
+
+      <div class="filter-toolbar" aria-label="Filter active or personal loans">
+        <div class="form-field">
+          <label for="tracker-view-mode">Loan View</label>
+          <select id="tracker-view-mode" name="trackerMode">
+            <option value="checked-out">Currently Loaned Across Lab (Checked Out)</option>
+            <option value="mine">My Loans / Lookup by Student ID</option>
+            <option value="all">All Loan Activity</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="tracker-student-id">Student ID Filter (6 digits)</label>
+          <input id="tracker-student-id" name="trackerStudentId" type="text" inputmode="numeric" maxlength="6" placeholder="e.g., 241897">
+        </div>
+
+        <div class="form-actions-inline">
+          <button id="tracker-clear-btn" type="button" class="btn btn-secondary">Clear Student ID</button>
+        </div>
+      </div>
+
+      <div id="tracker-loans-list" class="loans-list" aria-live="polite"></div>
+
+      <div id="tracker-loans-empty" class="empty-state" hidden>
+        <h3>No matching loaned hardware records</h3>
+        <p>Try clearing the Student ID filter or switching Loan View to see all currently checked-out kits.</p>
+      </div>
     </section>
 
     <!-- Journey 3: Review or Update -->

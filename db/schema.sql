@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS staff_users (
   username TEXT NOT NULL UNIQUE,
   display_name TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('staff', 'student')),
+  student_id TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL DEFAULT '',
   password_hash TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

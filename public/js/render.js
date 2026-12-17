@@ -1,4 +1,4 @@
-import { getFilteredLoans, getSummaryMetrics } from './state.js';
+import { getFilteredLoans, getSummaryMetrics, getTrackerLoans } from './state.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -28,6 +28,10 @@ export function renderMetrics(currentState) {
   document.getElementById('metric-units').textContent = String(metrics.totalAvailableUnits);
   document.getElementById('metric-out-of-stock').textContent = String(metrics.outOfStockItems);
   document.getElementById('metric-pending').textContent = String(metrics.pendingRequests);
+  const loanedUnitsEl = document.getElementById('metric-loaned-units');
+  if (loanedUnitsEl) {
+    loanedUnitsEl.textContent = String(metrics.currentlyLoanedUnits);
+  }
 }
 
 export function renderAuth(currentState) {
@@ -96,6 +100,10 @@ export function renderCatalog(currentState, handlers) {
       ? `Available: ${item.availableStock} / ${item.totalStock}`
       : `Out of Stock (0 / ${item.totalStock})`;
     stockRow.appendChild(el('span', item.availableStock > 0 ? 'stock-ok' : 'stock-zero', stockText));
+    const loanedOut = Math.max(0, Number(item.totalStock) - Number(item.availableStock));
+    if (loanedOut > 0) {
+      stockRow.appendChild(el('span', 'stock-loaned-pill', `Loaned Out: ${loanedOut}`));
+    }
 
     const actions = el('div', 'equip-actions');
     const inspectBtn = el('button', 'btn btn-secondary btn-sm', 'Inspect Details');
@@ -243,6 +251,66 @@ export function renderLoans(currentState, handlers) {
 
     controls.append(noteField, btns);
     card.appendChild(controls);
+    list.appendChild(card);
+  }
+}
+
+export function renderLoanTracker(currentState) {
+  const list = document.getElementById('tracker-loans-list');
+  const empty = document.getElementById('tracker-loans-empty');
+  const banner = document.getElementById('tracker-banner');
+  if (!list || !empty || !banner) return;
+
+  list.replaceChildren();
+  const matching = getTrackerLoans(currentState);
+  const sid = String(currentState.tracker?.studentId || '').trim();
+  const checkedOutCount = matching.filter((l) => l.status === 'Checked Out').length;
+
+  if (currentState.user?.role === 'student' && currentState.user.studentId && sid === currentState.user.studentId) {
+    banner.className = 'banner banner-success';
+    banner.textContent = `Showing loans for ${currentState.user.displayName} (Student ID: ${sid}) — ${checkedOutCount} currently Checked Out, ${matching.length} total record(s).`;
+  } else if (sid) {
+    banner.className = 'banner banner-info';
+    banner.textContent = `Filtering loans for Student ID ${sid} — ${checkedOutCount} currently Checked Out, ${matching.length} matching record(s).`;
+  } else {
+    banner.className = 'banner banner-info';
+    banner.textContent = `Showing ${matching.length} record(s) across the lab (${checkedOutCount} currently Checked Out). Sign in as a student or enter your 6-digit Student ID to view your personal loans.`;
+  }
+
+  if (matching.length === 0) {
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  for (const loan of matching) {
+    const cardClass = loan.status === 'Checked Out' ? 'loan-card tracker-card-highlight' : 'loan-card';
+    const card = el('article', cardClass);
+
+    const header = el('div', 'loan-card-header');
+    header.appendChild(
+      el('h3', 'loan-title', `Loan #${loan.id} — ${loan.equipmentName} (×${loan.requestedQuantity})`)
+    );
+    header.appendChild(el('span', statusBadgeClass(loan.status), loan.status));
+
+    const grid = el('div', 'loan-details-grid');
+    const fields = [
+      ['Borrower', `${loan.studentName} (${loan.studentId})`],
+      ['Asset / Lab Room', `${loan.equipmentCode || ''} · ${loan.labRoom || ''}`],
+      ['Course', loan.courseCode],
+      ['Expected Return', loan.expectedReturnDate],
+      ['Purpose', loan.purpose || 'General lab coursework'],
+      ['Staff Handover Note', loan.staffNote || (loan.status === 'Checked Out' ? 'Checked out by lab staff' : '—')],
+    ];
+
+    for (const [label, value] of fields) {
+      const cell = el('div');
+      cell.appendChild(el('span', '', label));
+      cell.appendChild(document.createTextNode(value));
+      grid.appendChild(cell);
+    }
+
+    card.append(header, grid);
     list.appendChild(card);
   }
 }

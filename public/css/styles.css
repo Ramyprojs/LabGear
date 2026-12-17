@@ -593,6 +593,20 @@ body {
   font-weight: 700;
 }
 
+.stock-loaned-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--info-text);
+  background: var(--info-bg);
+  border: 1px solid #bfd5eb;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+}
+
+.tracker-card-highlight {
+  border-left: 4px solid var(--info-border);
+}
+
 .equip-actions {
   display: flex;
   flex-wrap: wrap;

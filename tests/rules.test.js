@@ -5,7 +5,7 @@ import {
   evaluateLoanTransition,
   validateLoanRequestInput,
 } from '../server/rules/loanRules.js';
-import { getSummaryMetrics } from '../public/js/state.js';
+import { getSummaryMetrics, getTrackerLoans } from '../public/js/state.js';
 
 const sampleEquipment = {
   id: 1,
@@ -90,8 +90,8 @@ test('getSummaryMetrics sums availableStock units rather than counting catalog r
       { id: 3, availableStock: 0 },
     ],
     loans: [
-      { id: 10, status: 'Pending' },
-      { id: 11, status: 'Checked Out' },
+      { id: 10, status: 'Pending', requestedQuantity: 1 },
+      { id: 11, status: 'Checked Out', requestedQuantity: 3 },
     ],
   });
 
@@ -99,6 +99,22 @@ test('getSummaryMetrics sums availableStock units rather than counting catalog r
   assert.equal(metrics.totalAvailableUnits, 8);
   assert.equal(metrics.outOfStockItems, 1);
   assert.equal(metrics.pendingRequests, 1);
+  assert.equal(metrics.currentlyLoanedUnits, 3);
+});
+
+test('getTrackerLoans filters by checked-out mode and studentId', () => {
+  const sampleState = {
+    allLoans: [
+      { id: 1, studentId: '241897', status: 'Checked Out' },
+      { id: 2, studentId: '241897', status: 'Pending' },
+      { id: 3, studentId: '240919', status: 'Checked Out' },
+    ],
+    tracker: { mode: 'checked-out', studentId: '' },
+  };
+  assert.deepEqual(getTrackerLoans(sampleState).map((l) => l.id), [1, 3]);
+
+  sampleState.tracker = { mode: 'mine', studentId: '241897' };
+  assert.deepEqual(getTrackerLoans(sampleState).map((l) => l.id), [1, 2]);
 });
 
 test('evaluateLoanTransition enforces valid lifecycle and stock availability rules', () => {

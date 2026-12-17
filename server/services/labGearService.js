@@ -45,6 +45,8 @@ export function createLabGearService(repo, { getToday = todayIsoDate } = {}) {
           username: user.username,
           displayName: user.display_name,
           role: user.role,
+          studentId: user.student_id || '',
+          email: user.email || '',
         },
       };
     },

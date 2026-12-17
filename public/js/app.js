@@ -18,6 +18,7 @@ import {
   renderDetailDialog,
   renderEquipmentSelect,
   renderLoans,
+  renderLoanTracker,
   renderMetrics,
 } from './render.js';
 import { state } from './state.js';
@@ -42,22 +43,53 @@ function setDefaultReturnDate() {
   input.value = dt.toISOString().slice(0, 10);
 }
 
+function syncTrackerControls() {
+  const modeSelect = document.getElementById('tracker-view-mode');
+  const sidInput = document.getElementById('tracker-student-id');
+  if (modeSelect) modeSelect.value = state.tracker.mode;
+  if (sidInput) sidInput.value = state.tracker.studentId;
+}
+
+function applyAuthenticatedStudentDefaults(user) {
+  if (user?.role === 'student' && user.studentId) {
+    state.tracker.mode = 'mine';
+    state.tracker.studentId = user.studentId;
+    syncTrackerControls();
+
+    const nameInput = document.getElementById('loan-student-name');
+    const idInput = document.getElementById('loan-student-id');
+    const emailInput = document.getElementById('loan-student-email');
+    if (nameInput && !nameInput.value.trim()) {
+      nameInput.value = String(user.displayName || '').replace(/\s*\(Student\)\s*$/i, '').trim();
+    }
+    if (idInput && !idInput.value.trim()) {
+      idInput.value = user.studentId;
+    }
+    if (emailInput && !emailInput.value.trim() && user.email) {
+      emailInput.value = user.email;
+    }
+  }
+}
+
 async function loadAllData() {
-  const [filteredCatalog, fullCatalog, loans] = await Promise.all([
+  const [filteredCatalog, fullCatalog, filteredLoans, allLoans] = await Promise.all([
     fetchEquipment(state.filters, { trackLatest: true }),
     fetchEquipment({}, { trackLatest: false }),
     fetchLoans(state.loanFilters.status),
+    state.loanFilters.status ? fetchLoans('') : Promise.resolve(null),
   ]);
 
   if (!filteredCatalog.stale) {
     state.catalog = filteredCatalog.items;
   }
   state.allEquipment = fullCatalog.items;
-  state.loans = loans;
+  state.loans = filteredLoans;
+  state.allLoans = allLoans || filteredLoans;
 
   renderMetrics(state);
   renderCatalog(state, catalogHandlers);
   renderEquipmentSelect(state);
+  renderLoanTracker(state);
   renderLoans(state, loanHandlers);
 }
 
@@ -172,8 +204,10 @@ function wireEvents() {
       const session = await login(username, password);
       state.user = session.user;
       state.csrfToken = session.csrfToken;
+      applyAuthenticatedStudentDefaults(state.user);
       renderAuth(state);
       renderCatalog(state, catalogHandlers);
+      renderLoanTracker(state);
       renderLoans(state, loanHandlers);
     } catch (err) {
       errEl.textContent = err.message;
@@ -187,8 +221,11 @@ function wireEvents() {
     } finally {
       state.user = null;
       state.csrfToken = null;
+      state.tracker = { mode: 'checked-out', studentId: '' };
+      syncTrackerControls();
       renderAuth(state);
       renderCatalog(state, catalogHandlers);
+      renderLoanTracker(state);
       renderLoans(state, loanHandlers);
     }
   });
@@ -260,6 +297,9 @@ function wireEvents() {
         'banner-success',
         `Loan Request Confirmed — Assigned Loan ID #${loan.id} | Status: ${loan.status} | Item: ${loan.equipmentName} (×${loan.requestedQuantity}) | Expected Return: ${loan.expectedReturnDate}`
       );
+      state.tracker.mode = 'mine';
+      state.tracker.studentId = loan.studentId;
+      syncTrackerControls();
       document.getElementById('loan-form').reset();
       setDefaultReturnDate();
       await loadAllData();
@@ -273,6 +313,35 @@ function wireEvents() {
       submitBtn.disabled = false;
     }
   });
+
+  // Tracker controls
+  const trackerMode = document.getElementById('tracker-view-mode');
+  const trackerSid = document.getElementById('tracker-student-id');
+  const trackerClear = document.getElementById('tracker-clear-btn');
+
+  if (trackerMode) {
+    trackerMode.addEventListener('change', (event) => {
+      state.tracker.mode = event.target.value;
+      renderLoanTracker(state);
+    });
+  }
+  if (trackerSid) {
+    trackerSid.addEventListener('input', (event) => {
+      state.tracker.studentId = event.target.value.trim();
+      if (state.tracker.studentId && state.tracker.mode === 'checked-out') {
+        state.tracker.mode = 'mine';
+        syncTrackerControls();
+      }
+      renderLoanTracker(state);
+    });
+  }
+  if (trackerClear) {
+    trackerClear.addEventListener('click', () => {
+      state.tracker = { mode: 'checked-out', studentId: '' };
+      syncTrackerControls();
+      renderLoanTracker(state);
+    });
+  }
 
   // J3 Loan filters
   document.getElementById('loan-status-filter').addEventListener('change', async (event) => {
@@ -329,6 +398,7 @@ async function init() {
     const session = await fetchSession();
     state.user = session.user;
     state.csrfToken = session.csrfToken;
+    applyAuthenticatedStudentDefaults(state.user);
   } catch {
     state.user = null;
     state.csrfToken = null;

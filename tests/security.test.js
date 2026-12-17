@@ -67,9 +67,10 @@ test('Security: unauthenticated requests receive 401 and student role receives 4
     });
     assert.equal(anonEquip.status, 401);
 
-    // Student login -> valid identity (200), but authorization denied on staff routes (403)
+    // Student login -> valid identity (200) with linked studentId, but authorization denied on staff routes (403)
     const student = await loginAs(ctx.baseUrl, 'student.ramy', 'Student2026!');
     assert.equal(student.user.role, 'student');
+    assert.equal(student.user.studentId, '241897');
 
     const studentPatch = await fetch(`${ctx.baseUrl}/api/loans/1/status`, {
       method: 'PATCH',

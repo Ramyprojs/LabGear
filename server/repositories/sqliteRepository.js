@@ -257,7 +257,9 @@ export function createSqliteRepository(db) {
 
     findUserByUsername(username) {
       return db
-        .prepare('SELECT id, username, display_name, role, password_hash FROM staff_users WHERE username = ?')
+        .prepare(
+          'SELECT id, username, display_name, role, student_id, email, password_hash FROM staff_users WHERE username = ?'
+        )
         .get(String(username || '').trim());
     },
 
@@ -272,7 +274,7 @@ export function createSqliteRepository(db) {
       if (!token) return null;
       const row = db
         .prepare(
-          `SELECT s.token, s.csrf_token, s.expires_at, u.id AS user_id, u.username, u.display_name, u.role
+          `SELECT s.token, s.csrf_token, s.expires_at, u.id AS user_id, u.username, u.display_name, u.role, u.student_id, u.email
            FROM sessions s
            JOIN staff_users u ON u.id = s.user_id
            WHERE s.token = ?`
@@ -292,6 +294,8 @@ export function createSqliteRepository(db) {
           username: row.username,
           displayName: row.display_name,
           role: row.role,
+          studentId: row.student_id || '',
+          email: row.email || '',
         },
       };
     },
