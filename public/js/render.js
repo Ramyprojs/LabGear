@@ -1,0 +1,264 @@
+import { getFilteredLoans, getSummaryMetrics } from './state.js';
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function statusBadgeClass(status) {
+  switch (status) {
+    case 'Pending':
+      return 'badge badge-pending';
+    case 'Checked Out':
+      return 'badge badge-checked-out';
+    case 'Returned':
+      return 'badge badge-returned';
+    case 'Rejected':
+      return 'badge badge-rejected';
+    default:
+      return 'badge badge-neutral';
+  }
+}
+
+export function renderMetrics(currentState) {
+  const metrics = getSummaryMetrics(currentState);
+  document.getElementById('metric-items').textContent = String(metrics.matchingItems);
+  document.getElementById('metric-units').textContent = String(metrics.totalAvailableUnits);
+  document.getElementById('metric-out-of-stock').textContent = String(metrics.outOfStockItems);
+  document.getElementById('metric-pending').textContent = String(metrics.pendingRequests);
+}
+
+export function renderAuth(currentState) {
+  const badge = document.getElementById('auth-badge');
+  const loginForm = document.getElementById('login-form');
+  const logoutBtn = document.getElementById('logout-btn');
+  const staffBanner = document.getElementById('staff-access-banner');
+
+  if (currentState.user) {
+    badge.textContent = `Signed in: ${currentState.user.displayName} (${currentState.user.role})`;
+    badge.className = currentState.user.role === 'staff' ? 'badge badge-returned' : 'badge badge-checked-out';
+    loginForm.hidden = true;
+    logoutBtn.hidden = false;
+
+    if (currentState.user.role === 'staff') {
+      staffBanner.className = 'banner banner-success';
+      staffBanner.textContent = `Staff authorization active (${currentState.user.username}). You can approve checkouts, reject requests, record returns, and manage inventory.`;
+    } else {
+      staffBanner.className = 'banner banner-info';
+      staffBanner.textContent = `Signed in as student (${currentState.user.username}). Staff actions remain protected by server-side RBAC (HTTP 403 Forbidden).`;
+    }
+  } else {
+    badge.textContent = 'Anonymous Viewer';
+    badge.className = 'badge badge-neutral';
+    loginForm.hidden = false;
+    logoutBtn.hidden = true;
+    staffBanner.className = 'banner banner-info';
+    staffBanner.textContent =
+      'Viewing in read-only mode. Sign in with a Lab Staff account (e.g., tech.ahmed) to approve checkouts, record returns, or edit inventory.';
+  }
+}
+
+export function renderCatalog(currentState, handlers) {
+  const grid = document.getElementById('equipment-grid');
+  const empty = document.getElementById('equipment-empty');
+  const statusLine = document.getElementById('catalog-status');
+
+  grid.replaceChildren();
+
+  const items = currentState.catalog;
+  if (items.length === 0) {
+    empty.hidden = false;
+    statusLine.textContent = 'Showing 0 matching equipment kits.';
+    return;
+  }
+
+  empty.hidden = true;
+  statusLine.textContent = `Showing ${items.length} matching hardware kit${items.length === 1 ? '' : 's'}.`;
+
+  const isStaff = currentState.user?.role === 'staff';
+
+  for (const item of items) {
+    const card = el('article', 'equip-card');
+
+    const top = el('div', 'equip-card-top');
+    top.appendChild(el('span', 'badge badge-category', item.category));
+    top.appendChild(el('span', 'equip-code', item.code));
+
+    const body = el('div');
+    body.appendChild(el('h3', '', item.name));
+    body.appendChild(el('p', 'equip-room', `Location: ${item.labRoom}`));
+    body.appendChild(el('p', 'equip-specs', item.specs));
+
+    const stockRow = el('div', 'equip-stock-row');
+    const stockText = item.availableStock > 0
+      ? `Available: ${item.availableStock} / ${item.totalStock}`
+      : `Out of Stock (0 / ${item.totalStock})`;
+    stockRow.appendChild(el('span', item.availableStock > 0 ? 'stock-ok' : 'stock-zero', stockText));
+
+    const actions = el('div', 'equip-actions');
+    const inspectBtn = el('button', 'btn btn-secondary btn-sm', 'Inspect Details');
+    inspectBtn.type = 'button';
+    inspectBtn.addEventListener('click', () => handlers.onInspect(item.id));
+    actions.appendChild(inspectBtn);
+
+    const requestBtn = el('button', 'btn btn-primary btn-sm', 'Request Loan');
+    requestBtn.type = 'button';
+    requestBtn.disabled = item.availableStock === 0;
+    requestBtn.addEventListener('click', () => handlers.onSelectForLoan(item.id));
+    actions.appendChild(requestBtn);
+
+    if (isStaff) {
+      const editBtn = el('button', 'btn btn-secondary btn-sm', 'Edit');
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', () => handlers.onEditEquipment(item));
+      actions.appendChild(editBtn);
+
+      const delBtn = el('button', 'btn btn-danger btn-sm', 'Delete');
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', () => handlers.onDeleteEquipment(item));
+      actions.appendChild(delBtn);
+    }
+
+    card.append(top, body, stockRow, actions);
+    grid.appendChild(card);
+  }
+}
+
+export function renderEquipmentSelect(currentState) {
+  const select = document.getElementById('loan-equipment-id');
+  const previous = select.value;
+  select.replaceChildren();
+
+  const placeholder = el('option', '', 'Select equipment kit...');
+  placeholder.value = '';
+  select.appendChild(placeholder);
+
+  for (const item of currentState.allEquipment) {
+    const opt = el(
+      'option',
+      '',
+      `${item.name} (${item.labRoom}) — ${item.availableStock} available`
+    );
+    opt.value = String(item.id);
+    if (item.availableStock === 0) {
+      opt.disabled = true;
+    }
+    select.appendChild(opt);
+  }
+
+  if (previous && currentState.allEquipment.some((item) => String(item.id) === previous && item.availableStock > 0)) {
+    select.value = previous;
+  }
+}
+
+export function renderLoans(currentState, handlers) {
+  const list = document.getElementById('loans-list');
+  const empty = document.getElementById('loans-empty');
+  list.replaceChildren();
+
+  const loans = getFilteredLoans(currentState);
+  if (loans.length === 0) {
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  const isStaff = currentState.user?.role === 'staff';
+
+  for (const loan of loans) {
+    const card = el('article', 'loan-card');
+    card.dataset.loanId = String(loan.id);
+
+    const header = el('div', 'loan-card-header');
+    header.appendChild(
+      el('h3', 'loan-title', `Loan #${loan.id} — ${loan.equipmentName} (×${loan.requestedQuantity})`)
+    );
+    header.appendChild(el('span', statusBadgeClass(loan.status), loan.status));
+
+    const grid = el('div', 'loan-details-grid');
+    const fields = [
+      ['Student', `${loan.studentName} (${loan.studentId})`],
+      ['Email', loan.studentEmail],
+      ['Course', loan.courseCode],
+      ['Expected Return', loan.expectedReturnDate],
+      ['Purpose', loan.purpose || 'General lab coursework'],
+      ['Staff Note', loan.staffNote || '—'],
+    ];
+
+    for (const [label, value] of fields) {
+      const cell = el('div');
+      cell.appendChild(el('span', '', label));
+      cell.appendChild(document.createTextNode(value));
+      grid.appendChild(cell);
+    }
+
+    card.append(header, grid);
+
+    const controls = el('div', 'loan-staff-controls');
+    const noteField = el('div', 'loan-note-field');
+    const noteId = `staff-note-${loan.id}`;
+    const noteLabel = el('label', '', 'Staff Handover / Review Note');
+    noteLabel.htmlFor = noteId;
+    const noteInput = el('input');
+    noteInput.id = noteId;
+    noteInput.type = 'text';
+    noteInput.placeholder = 'e.g., Issued kit #04 in Lab B204';
+    noteInput.value = loan.staffNote || '';
+    noteInput.disabled = !isStaff;
+    noteField.append(noteLabel, noteInput);
+
+    const btns = el('div', 'loan-action-buttons');
+    if (loan.status === 'Pending') {
+      const approveBtn = el('button', 'btn btn-primary btn-sm', 'Approve & Check Out');
+      approveBtn.type = 'button';
+      approveBtn.disabled = !isStaff;
+      approveBtn.addEventListener('click', () =>
+        handlers.onTransitionLoan(loan.id, 'Checked Out', noteInput.value)
+      );
+
+      const rejectBtn = el('button', 'btn btn-secondary btn-sm', 'Reject');
+      rejectBtn.type = 'button';
+      rejectBtn.disabled = !isStaff;
+      rejectBtn.addEventListener('click', () =>
+        handlers.onTransitionLoan(loan.id, 'Rejected', noteInput.value)
+      );
+      btns.append(approveBtn, rejectBtn);
+    } else if (loan.status === 'Checked Out') {
+      const returnBtn = el('button', 'btn btn-primary btn-sm', 'Record Return');
+      returnBtn.type = 'button';
+      returnBtn.disabled = !isStaff;
+      returnBtn.addEventListener('click', () =>
+        handlers.onTransitionLoan(loan.id, 'Returned', noteInput.value)
+      );
+      btns.append(returnBtn);
+    }
+
+    const delBtn = el('button', 'btn btn-danger btn-sm', 'Delete');
+    delBtn.type = 'button';
+    delBtn.disabled = !isStaff;
+    delBtn.addEventListener('click', () => handlers.onDeleteLoan(loan.id));
+    btns.append(delBtn);
+
+    controls.append(noteField, btns);
+    card.appendChild(controls);
+    list.appendChild(card);
+  }
+}
+
+export function renderDetailDialog(item) {
+  document.getElementById('detail-category').textContent = item.category;
+  document.getElementById('detail-title').textContent = item.name;
+  document.getElementById('detail-code').textContent = item.code;
+  document.getElementById('detail-room').textContent = item.labRoom;
+  document.getElementById('detail-stock').textContent =
+    item.availableStock > 0
+      ? `${item.availableStock} of ${item.totalStock} units available`
+      : `0 of ${item.totalStock} units available (Out of Stock)`;
+  document.getElementById('detail-specs').textContent = item.specs;
+
+  const borrowBtn = document.getElementById('detail-borrow-btn');
+  borrowBtn.disabled = item.availableStock === 0;
+  borrowBtn.dataset.equipmentId = String(item.id);
+}
