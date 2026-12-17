@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: calendarDayDiff computes exact whole day difference
+ok 1 - calendarDayDiff computes exact whole day difference
+  ---
+  duration_ms: 0.338083
+  type: 'test'
+  ...
+# Subtest: validateLoanRequestInput allows exact 14-day maximum loan boundary and rejects 15 days
+ok 2 - validateLoanRequestInput allows exact 14-day maximum loan boundary and rejects 15 days
+  ---
+  duration_ms: 0.469459
+  type: 'test'
+  ...
+# Subtest: validateLoanRequestInput rejects past dates, bad student ID, bad email, and over-stock quantity
+ok 3 - validateLoanRequestInput rejects past dates, bad student ID, bad email, and over-stock quantity
+  ---
+  duration_ms: 0.147
+  type: 'test'
+  ...
+# Subtest: getSummaryMetrics sums availableStock units rather than counting catalog rows
+ok 4 - getSummaryMetrics sums availableStock units rather than counting catalog rows
+  ---
+  duration_ms: 0.086542
+  type: 'test'
+  ...
+# Subtest: evaluateLoanTransition enforces valid lifecycle and stock availability rules
+ok 5 - evaluateLoanTransition enforces valid lifecycle and stock availability rules
+  ---
+  duration_ms: 0.310042
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35.906917

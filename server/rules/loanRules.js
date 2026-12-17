@@ -124,8 +124,7 @@ export function validateLoanRequestInput(payload, equipment, todayDateStr) {
       field: 'expectedReturnDate',
       message: 'Expected return date must be in the future (at least 1 day from today).',
     });
-  } else if (diffDays >= MAX_LOAN_DAYS) {
-    // M2 defect: rejects exact 14-day boundary (should allow <= 14 days, i.e., diffDays > MAX_LOAN_DAYS)
+  } else if (diffDays > MAX_LOAN_DAYS) {
     validationErrors.push({
       field: 'expectedReturnDate',
       message: `Expected return date must be within a maximum ${MAX_LOAN_DAYS}-day loan window.`,

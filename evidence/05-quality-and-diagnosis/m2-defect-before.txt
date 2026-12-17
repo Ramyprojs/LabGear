@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: calendarDayDiff computes exact whole day difference
+ok 1 - calendarDayDiff computes exact whole day difference
+  ---
+  duration_ms: 0.708083
+  type: 'test'
+  ...
+# Subtest: validateLoanRequestInput allows exact 14-day maximum loan boundary and rejects 15 days
+not ok 2 - validateLoanRequestInput allows exact 14-day maximum loan boundary and rejects 15 days
+  ---
+  duration_ms: 0.853041
+  type: 'test'
+  location: '/Users/e3tsamy/Downloads/Web Design/LabGear/tests/rules.test.js:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Exact 14-day loan window should be allowed
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/e3tsamy/Downloads/Web%20Design/LabGear/tests/rules.test.js:40:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: validateLoanRequestInput rejects past dates, bad student ID, bad email, and over-stock quantity
+ok 3 - validateLoanRequestInput rejects past dates, bad student ID, bad email, and over-stock quantity
+  ---
+  duration_ms: 0.122334
+  type: 'test'
+  ...
+# Subtest: getSummaryMetrics sums availableStock units rather than counting catalog rows
+not ok 4 - getSummaryMetrics sums availableStock units rather than counting catalog rows
+  ---
+  duration_ms: 0.105542
+  type: 'test'
+  location: '/Users/e3tsamy/Downloads/Web Design/LabGear/tests/rules.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 8
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 8
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/e3tsamy/Downloads/Web%20Design/LabGear/tests/rules.test.js:99:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: evaluateLoanTransition enforces valid lifecycle and stock availability rules
+ok 5 - evaluateLoanTransition enforces valid lifecycle and stock availability rules
+  ---
+  duration_ms: 0.540333
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.085416

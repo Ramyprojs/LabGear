@@ -26,8 +26,7 @@ export function getSummaryMetrics(currentState = state) {
   const loans = Array.isArray(currentState.loans) ? currentState.loans : [];
 
   const matchingItems = catalog.length;
-  // M2 defect: counts catalog entries instead of summing each item's availableStock units
-  const totalAvailableUnits = catalog.reduce((sum) => sum + 1, 0);
+  const totalAvailableUnits = catalog.reduce((sum, item) => sum + Number(item.availableStock || 0), 0);
   const outOfStockItems = allEquipment.filter((item) => item.availableStock === 0).length;
   const pendingRequests = loans.filter((loan) => loan.status === 'Pending').length;
 
