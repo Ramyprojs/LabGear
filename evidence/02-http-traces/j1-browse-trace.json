@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/api/equipment?category=Embedded&inStock=true&q=ESP32"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 1,
+          "code": "EMB-101",
+          "name": "ESP32-S3 DevKitC Microcontroller Kit",
+          "category": "Embedded Systems",
+          "labRoom": "Lab B204",
+          "specs": "Dual-core Xtensa LX7 240MHz, 8MB PSRAM, Wi-Fi/BLE 5.0, USB-C + breadboard jumper pack",
+          "totalStock": 12,
+          "availableStock": 10,
+          "createdAt": "2026-12-17 14:23:32",
+          "updatedAt": "2026-12-17 14:23:32"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "case": "missing-fields-400",
+    "status": 400,
+    "response": {
+      "error": "Missing required loan fields: studentId, studentEmail, equipmentId, requestedQuantity, courseCode, expectedReturnDate.",
+      "code": "MISSING_FIELDS",
+      "details": [
+        {
+          "field": "studentId",
+          "message": "studentId is required."
+        },
+        {
+          "field": "studentEmail",
+          "message": "studentEmail is required."
+        },
+        {
+          "field": "equipmentId",
+          "message": "equipmentId is required."
+        },
+        {
+          "field": "requestedQuantity",
+          "message": "requestedQuantity is required."
+        },
+        {
+          "field": "courseCode",
+          "message": "courseCode is required."
+        },
+        {
+          "field": "expectedReturnDate",
+          "message": "expectedReturnDate is required."
+        }
+      ]
+    }
+  },
+  {
+    "case": "invalid-student-id-422",
+    "status": 422,
+    "response": {
+      "error": "Student ID must be exactly 6 numeric digits (e.g., 241897).",
+      "code": "VALIDATION_ERROR",
+      "details": [
+        {
+          "field": "studentId",
+          "message": "Student ID must be exactly 6 numeric digits (e.g., 241897)."
+        }
+      ]
+    }
+  },
+  {
+    "case": "past-return-date-422",
+    "status": 422,
+    "response": {
+      "error": "Expected return date must be in the future (at least 1 day from today).",
+      "code": "VALIDATION_ERROR",
+      "details": [
+        {
+          "field": "expectedReturnDate",
+          "message": "Expected return date must be in the future (at least 1 day from today)."
+        }
+      ]
+    }
+  },
+  {
+    "case": "excess-quantity-422",
+    "status": 422,
+    "response": {
+      "error": "Requested quantity (99) exceeds available stock (10).",
+      "code": "VALIDATION_ERROR",
+      "details": [
+        {
+          "field": "requestedQuantity",
+          "message": "Requested quantity (99) exceeds available stock (10)."
+        }
+      ]
+    }
+  }
+]

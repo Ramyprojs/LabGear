@@ -1,0 +1,92 @@
+
+> labgear-hub@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: J1: catalog browse, category prefix filter, inStock filter, detail lookup, and empty search
+ok 1 - J1: catalog browse, category prefix filter, inStock filter, detail lookup, and empty search
+  ---
+  duration_ms: 100.581792
+  type: 'test'
+  ...
+# Subtest: J2: positive loan creation returns 201 and negative server-side validation leaves DB untouched
+ok 2 - J2: positive loan creation returns 201 and negative server-side validation leaves DB untouched
+  ---
+  duration_ms: 90.119833
+  type: 'test'
+  ...
+# Subtest: J3 & CRUD: staff lifecycle transitions adjust stock atomically and enforce 409 conflicts
+ok 3 - J3 & CRUD: staff lifecycle transitions adjust stock atomically and enforce 409 conflicts
+  ---
+  duration_ms: 105.56775
+  type: 'test'
+  ...
+# Subtest: Persistence: loan created via HTTP survives full Node.js process stop and restart
+ok 4 - Persistence: loan created via HTTP survives full Node.js process stop and restart
+  ---
+  duration_ms: 297.213084
+  type: 'test'
+  ...
+# Subtest: Concurrency: two simultaneous checkouts for the last 1 available unit allow exactly one 200 and one 409
+ok 5 - Concurrency: two simultaneous checkouts for the last 1 available unit allow exactly one 200 and one 409
+  ---
+  duration_ms: 99.653667
+  type: 'test'
+  ...
+# Subtest: calendarDayDiff computes exact whole day difference
+ok 6 - calendarDayDiff computes exact whole day difference
+  ---
+  duration_ms: 0.371041
+  type: 'test'
+  ...
+# Subtest: validateLoanRequestInput allows exact 14-day maximum loan boundary and rejects 15 days
+ok 7 - validateLoanRequestInput allows exact 14-day maximum loan boundary and rejects 15 days
+  ---
+  duration_ms: 0.739958
+  type: 'test'
+  ...
+# Subtest: validateLoanRequestInput rejects past dates, bad student ID, bad email, and over-stock quantity
+ok 8 - validateLoanRequestInput rejects past dates, bad student ID, bad email, and over-stock quantity
+  ---
+  duration_ms: 0.220125
+  type: 'test'
+  ...
+# Subtest: getSummaryMetrics sums availableStock units rather than counting catalog rows
+ok 9 - getSummaryMetrics sums availableStock units rather than counting catalog rows
+  ---
+  duration_ms: 0.102667
+  type: 'test'
+  ...
+# Subtest: evaluateLoanTransition enforces valid lifecycle and stock availability rules
+ok 10 - evaluateLoanTransition enforces valid lifecycle and stock availability rules
+  ---
+  duration_ms: 0.375167
+  type: 'test'
+  ...
+# Subtest: Security: unauthenticated requests receive 401 and student role receives 403 on staff routes
+ok 11 - Security: unauthenticated requests receive 401 and student role receives 403 on staff routes
+  ---
+  duration_ms: 136.834417
+  type: 'test'
+  ...
+# Subtest: Security: cookie-authenticated staff mutations without valid X-CSRF-Token are blocked with 403
+ok 12 - Security: cookie-authenticated staff mutations without valid X-CSRF-Token are blocked with 403
+  ---
+  duration_ms: 97.788
+  type: 'test'
+  ...
+# Subtest: Security: parameterized SQL defeats SQLi probes and security headers + XSS-safe client rendering are active
+ok 13 - Security: parameterized SQL defeats SQLi probes and security headers + XSS-safe client rendering are active
+  ---
+  duration_ms: 75.362667
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 465.516458

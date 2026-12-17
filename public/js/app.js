@@ -44,8 +44,8 @@ function setDefaultReturnDate() {
 
 async function loadAllData() {
   const [filteredCatalog, fullCatalog, loans] = await Promise.all([
-    fetchEquipment(state.filters),
-    fetchEquipment({}),
+    fetchEquipment(state.filters, { trackLatest: true }),
+    fetchEquipment({}, { trackLatest: false }),
     fetchLoans(state.loanFilters.status),
   ]);
 
@@ -62,7 +62,7 @@ async function loadAllData() {
 }
 
 async function refreshCatalogOnly() {
-  const res = await fetchEquipment(state.filters);
+  const res = await fetchEquipment(state.filters, { trackLatest: true });
   if (res.stale) return;
   state.catalog = res.items;
   renderMetrics(state);

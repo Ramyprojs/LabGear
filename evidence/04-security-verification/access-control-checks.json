@@ -1,0 +1,34 @@
+{
+  "anonymousPatch": {
+    "status": 401,
+    "body": {
+      "error": "Authentication is required for staff operations.",
+      "code": "UNAUTHORIZED",
+      "details": []
+    }
+  },
+  "studentRolePatch": {
+    "status": 403,
+    "body": {
+      "error": "Only authorized Lab Staff may perform this operation.",
+      "code": "FORBIDDEN",
+      "details": []
+    }
+  },
+  "studentRoleDelete": {
+    "status": 403,
+    "body": {
+      "error": "Only authorized Lab Staff may perform this operation.",
+      "code": "FORBIDDEN",
+      "details": []
+    }
+  },
+  "staffMissingCsrfPatch": {
+    "status": 403,
+    "body": {
+      "error": "Missing or invalid X-CSRF-Token header.",
+      "code": "CSRF_INVALID",
+      "details": []
+    }
+  }
+}

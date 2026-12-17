@@ -1,0 +1,99 @@
+{
+  "step1_filterPending": {
+    "method": "GET",
+    "url": "/api/loans?status=Pending",
+    "count": 3
+  },
+  "step2_checkout": {
+    "method": "PATCH",
+    "url": "/api/loans/6/status",
+    "body": {
+      "status": "Checked Out",
+      "staffNote": "Issued kit #04 in Lab B204"
+    },
+    "status": 200,
+    "response": {
+      "loan": {
+        "id": 6,
+        "studentName": "Ramy Emad Adel",
+        "studentId": "241897",
+        "studentEmail": "ramy.emad1@msa.edu.eg",
+        "equipmentId": 1,
+        "equipmentCode": "EMB-101",
+        "equipmentName": "ESP32-S3 DevKitC Microcontroller Kit",
+        "equipmentCategory": "Embedded Systems",
+        "labRoom": "Lab B204",
+        "requestedQuantity": 2,
+        "courseCode": "CSE362C",
+        "expectedReturnDate": "2026-12-24",
+        "purpose": "Embedded telemetry lab kit",
+        "status": "Checked Out",
+        "staffNote": "Issued kit #04 in Lab B204",
+        "reviewedBy": "tech.ahmed",
+        "createdAt": "2026-12-17 14:23:32",
+        "updatedAt": "2026-12-17 14:23:32"
+      },
+      "equipment": {
+        "id": 1,
+        "code": "EMB-101",
+        "name": "ESP32-S3 DevKitC Microcontroller Kit",
+        "category": "Embedded Systems",
+        "labRoom": "Lab B204",
+        "specs": "Dual-core Xtensa LX7 240MHz, 8MB PSRAM, Wi-Fi/BLE 5.0, USB-C + breadboard jumper pack",
+        "totalStock": 12,
+        "availableStock": 8,
+        "createdAt": "2026-12-17 14:23:32",
+        "updatedAt": "2026-12-17 14:23:32"
+      }
+    }
+  },
+  "step3_return": {
+    "method": "PATCH",
+    "url": "/api/loans/6/status",
+    "status": 200,
+    "response": {
+      "loan": {
+        "id": 6,
+        "studentName": "Ramy Emad Adel",
+        "studentId": "241897",
+        "studentEmail": "ramy.emad1@msa.edu.eg",
+        "equipmentId": 1,
+        "equipmentCode": "EMB-101",
+        "equipmentName": "ESP32-S3 DevKitC Microcontroller Kit",
+        "equipmentCategory": "Embedded Systems",
+        "labRoom": "Lab B204",
+        "requestedQuantity": 2,
+        "courseCode": "CSE362C",
+        "expectedReturnDate": "2026-12-24",
+        "purpose": "Embedded telemetry lab kit",
+        "status": "Returned",
+        "staffNote": "Returned intact",
+        "reviewedBy": "tech.ahmed",
+        "createdAt": "2026-12-17 14:23:32",
+        "updatedAt": "2026-12-17 14:23:32"
+      },
+      "equipment": {
+        "id": 1,
+        "code": "EMB-101",
+        "name": "ESP32-S3 DevKitC Microcontroller Kit",
+        "category": "Embedded Systems",
+        "labRoom": "Lab B204",
+        "specs": "Dual-core Xtensa LX7 240MHz, 8MB PSRAM, Wi-Fi/BLE 5.0, USB-C + breadboard jumper pack",
+        "totalStock": 12,
+        "availableStock": 10,
+        "createdAt": "2026-12-17 14:23:32",
+        "updatedAt": "2026-12-17 14:23:32"
+      }
+    }
+  },
+  "step4_invalidRevertConflict": {
+    "method": "PATCH",
+    "url": "/api/loans/6/status",
+    "status": 409,
+    "response": {
+      "error": "Cannot transition loan from \"Returned\" to \"Checked Out\".",
+      "code": "INVALID_TRANSITION",
+      "details": []
+    }
+  }
+}

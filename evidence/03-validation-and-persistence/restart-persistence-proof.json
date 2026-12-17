@@ -1,0 +1,75 @@
+{
+  "createdLoanId": 6,
+  "beforeRestartCount": 6,
+  "sqliteDirectRowsWhileServerStopped": [
+    {
+      "id": 1,
+      "student_name": "Omar Khaled Mansour",
+      "student_id": "241502",
+      "equipment_id": 2,
+      "requested_quantity": 1,
+      "status": "Pending"
+    },
+    {
+      "id": 2,
+      "student_name": "Nourhan Tarek Hassan",
+      "student_id": "240814",
+      "equipment_id": 4,
+      "requested_quantity": 1,
+      "status": "Pending"
+    },
+    {
+      "id": 3,
+      "student_name": "Mariam Adel Mostafa",
+      "student_id": "241120",
+      "equipment_id": 1,
+      "requested_quantity": 2,
+      "status": "Checked Out"
+    },
+    {
+      "id": 4,
+      "student_name": "Karim Hany El-Sayed",
+      "student_id": "239741",
+      "equipment_id": 10,
+      "requested_quantity": 2,
+      "status": "Checked Out"
+    },
+    {
+      "id": 5,
+      "student_name": "Salma Sherif Nabil",
+      "student_id": "241305",
+      "equipment_id": 7,
+      "requested_quantity": 1,
+      "status": "Returned"
+    },
+    {
+      "id": 6,
+      "student_name": "Ramy Emad Adel",
+      "student_id": "241897",
+      "equipment_id": 1,
+      "requested_quantity": 2,
+      "status": "Returned"
+    }
+  ],
+  "afterRestartCount": 6,
+  "persistedRecordAfterRestart": {
+    "id": 6,
+    "studentName": "Ramy Emad Adel",
+    "studentId": "241897",
+    "studentEmail": "ramy.emad1@msa.edu.eg",
+    "equipmentId": 1,
+    "equipmentCode": "EMB-101",
+    "equipmentName": "ESP32-S3 DevKitC Microcontroller Kit",
+    "equipmentCategory": "Embedded Systems",
+    "labRoom": "Lab B204",
+    "requestedQuantity": 2,
+    "courseCode": "CSE362C",
+    "expectedReturnDate": "2026-12-24",
+    "purpose": "Embedded telemetry lab kit",
+    "status": "Returned",
+    "staffNote": "Returned intact",
+    "reviewedBy": "tech.ahmed",
+    "createdAt": "2026-12-17 14:23:32",
+    "updatedAt": "2026-12-17 14:23:32"
+  }
+}

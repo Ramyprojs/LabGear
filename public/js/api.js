@@ -48,8 +48,8 @@ export async function logout(csrfToken) {
   return parseJsonResponse(res);
 }
 
-export async function fetchEquipment(filters = {}) {
-  const reqId = ++latestCatalogRequestId;
+export async function fetchEquipment(filters = {}, { trackLatest = false } = {}) {
+  const reqId = trackLatest ? ++latestCatalogRequestId : null;
   const params = new URLSearchParams();
   if (filters.category) params.set('category', filters.category);
   if (filters.inStock) params.set('inStock', 'true');
@@ -60,7 +60,7 @@ export async function fetchEquipment(filters = {}) {
   const res = await fetch(url, { credentials: 'same-origin' });
   const data = await parseJsonResponse(res);
   return {
-    stale: reqId !== latestCatalogRequestId,
+    stale: trackLatest ? reqId !== latestCatalogRequestId : false,
     items: data.items || [],
   };
 }

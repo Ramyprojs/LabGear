@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/api/loans",
+    "body": {
+      "studentName": "Ramy Emad Adel",
+      "studentId": "241897",
+      "studentEmail": "ramy.emad1@msa.edu.eg",
+      "equipmentId": 1,
+      "requestedQuantity": 2,
+      "courseCode": "CSE362c",
+      "expectedReturnDate": "2026-12-24",
+      "purpose": "Embedded telemetry lab kit"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "loan": {
+        "id": 6,
+        "studentName": "Ramy Emad Adel",
+        "studentId": "241897",
+        "studentEmail": "ramy.emad1@msa.edu.eg",
+        "equipmentId": 1,
+        "equipmentCode": "EMB-101",
+        "equipmentName": "ESP32-S3 DevKitC Microcontroller Kit",
+        "equipmentCategory": "Embedded Systems",
+        "labRoom": "Lab B204",
+        "requestedQuantity": 2,
+        "courseCode": "CSE362C",
+        "expectedReturnDate": "2026-12-24",
+        "purpose": "Embedded telemetry lab kit",
+        "status": "Pending",
+        "staffNote": "",
+        "reviewedBy": "",
+        "createdAt": "2026-12-17 14:23:32",
+        "updatedAt": "2026-12-17 14:23:32"
+      }
+    }
+  }
+}

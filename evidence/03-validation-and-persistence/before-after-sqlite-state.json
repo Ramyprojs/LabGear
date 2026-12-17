@@ -1,0 +1,35 @@
+{
+  "beforeCheckout": {
+    "equipment": {
+      "id": 1,
+      "code": "EMB-101",
+      "name": "ESP32-S3 DevKitC Microcontroller Kit",
+      "total_stock": 12,
+      "available_stock": 10
+    },
+    "loan": {
+      "id": 6,
+      "student_id": "241897",
+      "requested_quantity": 2,
+      "status": "Pending",
+      "staff_note": ""
+    }
+  },
+  "afterCheckout": {
+    "equipment": {
+      "id": 1,
+      "code": "EMB-101",
+      "name": "ESP32-S3 DevKitC Microcontroller Kit",
+      "total_stock": 12,
+      "available_stock": 8
+    },
+    "loan": {
+      "id": 6,
+      "student_id": "241897",
+      "requested_quantity": 2,
+      "status": "Checked Out",
+      "staff_note": "Issued kit #04 in Lab B204",
+      "reviewed_by": "tech.ahmed"
+    }
+  }
+}
