@@ -265,6 +265,22 @@ function wireEvents() {
     document.getElementById('section-catalog').scrollIntoView({ behavior: 'smooth' });
   });
 
+  // Hero quick-filter suggestion chips
+  document.querySelectorAll('.hero-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.chipQ || '';
+      state.filters.q = q;
+      state.filters.category = '';
+      document.getElementById('filter-q').value = q;
+      const heroInput = document.getElementById('hero-search-input');
+      if (heroInput) heroInput.value = q;
+      document.getElementById('filter-category').value = '';
+      syncCategoryPills();
+      refreshCatalogOnly();
+      document.getElementById('section-catalog').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
   // Category pill buttons synced with <select id="filter-category">
   document.querySelectorAll('.cat-pill').forEach((btn) => {
     btn.addEventListener('click', () => {

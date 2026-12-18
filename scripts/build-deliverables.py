@@ -651,12 +651,12 @@ def build_report():
         'All three user journeys were executed against a freshly seeded server at http://127.0.0.1:3000 in Chromium with zero '
         'console errors. At 375x812 mobile width, documentElement.scrollWidth equaled 375px (zero horizontal overflow).'
     )
-    add_figure(doc, UI_DIR / '01-j1-desktop-initial.png', 5.8, 'Figure 4: Editorial landing hero and dual-tier sticky navigation bar (1440x900) with live lab telemetry and quick search.')
-    add_figure(doc, UI_DIR / '02-j1-filtered-esp32.png', 5.8, 'Figure 5: J1 Filtered catalog (q="ESP32", "In Stock Only" checked) rendering flat cards with live stock and on-loan badges.')
+    add_figure(doc, UI_DIR / '01-j1-desktop-initial.png', 5.8, 'Figure 4: GoDaddy Airo-styled LabGear landing hero, dual-tier header, quick-search capsule, and fanned bench preview cards (1440x900).')
+    add_figure(doc, UI_DIR / '02-j1-filtered-esp32.png', 5.8, 'Figure 5: J1 Filtered catalog showing STM32F103C8T6 Blue Pill (EMB-104) and STM32F411CEU6 Black Pill (EMB-105) MSA Lab Staple cards.')
     add_figure(doc, UI_DIR / '03-j1-detail-modal.png', 5.4, 'Figure 6: J1 Accessible native <dialog> equipment detail inspection view.')
     add_figure(doc, UI_DIR / '04-j1-empty-state.png', 5.6, 'Figure 7: J1 Controlled zero-match empty state when searching "QuantumLaser999" with instant reset action.')
     add_figure(doc, UI_DIR / '05-mobile-responsive.png', 2.8, 'Figure 8: Responsive mobile layout (375x812) stacking navigation, hero, and studio tiles with zero horizontal overflow.')
-    add_figure(doc, UI_DIR / '06-j2-loan-submitted.png', 5.8, 'Figure 9: J2 Asymmetric two-column equipment reservation band with borrowing policy summary and labeled loan form.')
+    add_figure(doc, UI_DIR / '06-j2-loan-submitted.png', 5.8, 'Figure 9: J2 Two-column reservation section with dark policy card (No Sign-Up Required) and validated booking form.')
     add_figure(doc, UI_DIR / '08-student-active-loans.png', 5.8, 'Figure 10: Borrower Active & My Loans tracker signed in as student.ramy (241897) showing Loan #6 Checked Out.')
     add_figure(doc, UI_DIR / '07-j3-staff-checkout.png', 5.8, 'Figure 11: J3 Lab Technician Workspace signed in as tech.ahmed with status filtering and atomic checkout/return controls.')
 

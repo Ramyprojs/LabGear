@@ -68,6 +68,16 @@ test('J1: catalog browse, category prefix filter, inStock filter, detail lookup,
 
     const missingRes = await fetch(`${ctx.baseUrl}/api/equipment/9999`);
     assert.equal(missingRes.status, 404);
+
+    // MSA University catalog additions: Blue Pill, Black Pill, and Resistor box
+    const bluePill = await fetch(`${ctx.baseUrl}/api/equipment?q=Blue%20Pill`).then((r) => r.json());
+    assert.equal(bluePill.items.some((i) => i.code === 'EMB-104'), true);
+
+    const blackPill = await fetch(`${ctx.baseUrl}/api/equipment?q=Black%20Pill`).then((r) => r.json());
+    assert.equal(blackPill.items.some((i) => i.code === 'EMB-105'), true);
+
+    const resistor = await fetch(`${ctx.baseUrl}/api/equipment?q=Resistor`).then((r) => r.json());
+    assert.equal(resistor.items.some((i) => i.code === 'ELC-204'), true);
   } finally {
     await ctx.close();
   }

@@ -1,5 +1,7 @@
 import { getFilteredLoans, getSummaryMetrics, getTrackerLoans } from './state.js';
 
+const STAPLE_CODES = new Set(['EMB-101', 'EMB-104', 'EMB-105', 'ELC-204', 'ELC-207']);
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -31,6 +33,10 @@ export function renderMetrics(currentState) {
   const loanedUnitsEl = document.getElementById('metric-loaned-units');
   if (loanedUnitsEl) {
     loanedUnitsEl.textContent = String(metrics.currentlyLoanedUnits);
+  }
+  const catAllBadge = document.getElementById('cat-all-badge');
+  if (catAllBadge && Array.isArray(currentState.allEquipment)) {
+    catAllBadge.textContent = `${currentState.allEquipment.length} KITS`;
   }
 }
 
@@ -82,57 +88,69 @@ export function renderCatalog(currentState, handlers) {
   }
 
   empty.hidden = true;
-  statusLine.textContent = `${items.length} hardware kit${items.length === 1 ? '' : 's'} available to inspect or reserve.`;
+  statusLine.textContent = `${items.length} hardware & component kit${items.length === 1 ? '' : 's'} shown.`;
 
   const isStaff = currentState.user?.role === 'staff';
 
   for (const item of items) {
-    const card = el('article', 'equip-card');
+    const isStaple = STAPLE_CODES.has(item.code);
+    const card = el('article', isStaple ? 'equip-card equip-card-featured' : 'equip-card');
 
     const top = el('div', 'equip-card-top');
     top.appendChild(el('span', 'badge badge-category', item.category));
-    top.appendChild(el('span', 'equip-code', item.code));
+    if (isStaple) {
+      top.appendChild(el('span', 'equip-staple-tag', 'MSA LAB STAPLE'));
+    } else {
+      top.appendChild(el('span', 'equip-code', item.code));
+    }
 
     const body = el('div');
     body.appendChild(el('h3', '', item.name));
-    body.appendChild(el('p', 'equip-room', item.labRoom));
     body.appendChild(el('p', 'equip-specs', item.specs));
 
-    const stockRow = el('div', 'equip-stock-row');
-    const stockText = item.availableStock > 0
-      ? `${item.availableStock} of ${item.totalStock} in stock`
-      : `Out of stock (0 of ${item.totalStock})`;
-    stockRow.appendChild(el('span', item.availableStock > 0 ? 'stock-ok' : 'stock-zero', stockText));
+    const stockHero = el('div', 'equip-stock-hero');
+    const bigNum = el('strong', item.availableStock > 0 ? 'stock-big-num' : 'stock-big-num is-zero', item.availableStock);
+    const bigLabel = el(
+      'span',
+      'stock-big-label',
+      item.availableStock > 0 ? `available / ${item.totalStock} total` : `of ${item.totalStock} (Out of stock)`
+    );
+    stockHero.append(bigNum, bigLabel);
+
+    const innerStrip = el('div', 'equip-inner-strip');
+    innerStrip.appendChild(el('span', '', `${item.labRoom} · ${item.code}`));
     const loanedOut = Math.max(0, Number(item.totalStock) - Number(item.availableStock));
     if (loanedOut > 0) {
-      stockRow.appendChild(el('span', 'stock-loaned-pill', `${loanedOut} on loan`));
+      innerStrip.appendChild(el('span', 'stock-loaned-pill', `${loanedOut} on loan`));
     }
 
     const actions = el('div', 'equip-actions');
-    const requestBtn = el('button', 'pill-btn pill-btn-dark pill-btn-sm', 'Reserve');
+    const requestBtn = el('button', 'pill-btn pill-btn-violet pill-btn-sm', item.availableStock > 0 ? 'Reserve Kit' : 'Out of Stock');
     requestBtn.type = 'button';
     requestBtn.disabled = item.availableStock === 0;
     requestBtn.addEventListener('click', () => handlers.onSelectForLoan(item.id));
     actions.appendChild(requestBtn);
 
-    const inspectBtn = el('button', 'pill-btn pill-btn-outline-dark pill-btn-sm', 'Specs');
+    const secondaryRow = el('div', 'equip-secondary-actions');
+    const inspectBtn = el('button', 'pill-btn pill-btn-outline-dark pill-btn-sm', 'View Specs');
     inspectBtn.type = 'button';
     inspectBtn.addEventListener('click', () => handlers.onInspect(item.id));
-    actions.appendChild(inspectBtn);
+    secondaryRow.appendChild(inspectBtn);
 
     if (isStaff) {
       const editBtn = el('button', 'pill-btn pill-btn-outline-dark pill-btn-sm', 'Edit');
       editBtn.type = 'button';
       editBtn.addEventListener('click', () => handlers.onEditEquipment(item));
-      actions.appendChild(editBtn);
+      secondaryRow.appendChild(editBtn);
 
       const delBtn = el('button', 'pill-btn pill-btn-danger pill-btn-sm', 'Delete');
       delBtn.type = 'button';
       delBtn.addEventListener('click', () => handlers.onDeleteEquipment(item));
-      actions.appendChild(delBtn);
+      secondaryRow.appendChild(delBtn);
     }
 
-    card.append(top, body, stockRow, actions);
+    actions.appendChild(secondaryRow);
+    card.append(top, body, stockHero, innerStrip, actions);
     grid.appendChild(card);
   }
 }
@@ -222,7 +240,7 @@ export function renderLoans(currentState, handlers) {
 
     const btns = el('div', 'loan-action-buttons');
     if (loan.status === 'Pending') {
-      const approveBtn = el('button', 'pill-btn pill-btn-blue pill-btn-sm', 'Approve & Check Out');
+      const approveBtn = el('button', 'pill-btn pill-btn-violet pill-btn-sm', 'Approve & Check Out');
       approveBtn.type = 'button';
       approveBtn.disabled = !isStaff;
       approveBtn.addEventListener('click', () =>
@@ -277,7 +295,7 @@ export function renderLoanTracker(currentState) {
     banner.textContent = `Filtering loans for Student ID ${sid} — ${checkedOutCount} currently Checked Out, ${matching.length} matching record(s).`;
   } else {
     banner.className = 'notice notice-info';
-    banner.textContent = `Showing ${matching.length} record(s) across the lab (${checkedOutCount} currently Checked Out). Sign in as a student or enter your 6-digit Student ID to view your personal loans.`;
+    banner.textContent = `Showing ${matching.length} record(s) across the lab (${checkedOutCount} currently Checked Out). Sign in or enter your 6-digit Student ID to view your personal loans.`;
   }
 
   if (matching.length === 0) {

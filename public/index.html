@@ -3,47 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LabGear — Engineering Lab Hardware &amp; Equipment Lending</title>
+  <title>LabGear — MSA Engineering Hardware &amp; Component Lending</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
-    <div class="header-primary">
-      <div class="container header-primary-inner">
-        <div class="header-left">
-          <a href="#top" class="brand-lockup" aria-label="LabGear home">
-            <span class="brand-square" aria-hidden="true">Lg</span>
-            <span class="brand-name">LabGear</span>
+    <!-- GoDaddy Global Top Dark Bar -->
+    <div class="header-global">
+      <div class="container header-global-inner">
+        <div class="header-global-left">
+          <a href="#top" class="global-brand" aria-label="MSA LabGear home">
+            <span class="brand-mark" aria-hidden="true">Lg</span>
+            <span>MSA Engineering</span>
           </a>
-          <span class="header-divider" aria-hidden="true"></span>
-          <nav class="primary-nav" aria-label="Primary navigation">
+          <nav class="global-nav" aria-label="Primary navigation">
             <a href="#section-catalog">Catalog</a>
             <a href="#section-loan-form">Reserve</a>
             <a href="#section-active-loans">On the Bench</a>
             <a href="#section-staff">Staff Desk</a>
+            <a href="#section-faq">FAQs</a>
           </nav>
         </div>
 
-        <div class="header-actions">
-          <span id="auth-badge" class="auth-status-text" hidden></span>
-          <a href="#section-loan-form" class="pill-btn pill-btn-dark pill-btn-sm">Reserve a kit</a>
-          <button id="open-auth-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm">Sign in</button>
-          <button id="logout-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm" hidden>Sign out</button>
+        <div class="header-global-actions">
+          <span id="auth-badge" class="auth-status-pill" hidden></span>
+          <button id="open-auth-btn" type="button" class="global-link-btn">Sign in</button>
+          <button id="logout-btn" type="button" class="global-link-btn" hidden>Sign out</button>
         </div>
       </div>
     </div>
 
-    <div class="header-secondary">
-      <div class="container header-secondary-inner">
-        <p class="breadcrumb-line">
-          <span>MSA University</span>
-          <span aria-hidden="true">/</span>
-          <span>Faculty of Engineering</span>
-          <span aria-hidden="true">/</span>
-          <strong>Hardware Lending</strong>
-        </p>
+    <!-- GoDaddy Product Sub-Nav Bar -->
+    <div class="header-subnav">
+      <div class="container header-subnav-inner">
+        <div class="subnav-left">
+          <span class="subnav-wordmark">LabGear</span>
+          <span class="subnav-pill-active">Hardware &amp; Components</span>
+          <span class="subnav-crumb">MSA University · CSE &amp; ECE Labs</span>
+        </div>
 
         <div class="telemetry-strip" aria-label="Live inventory telemetry">
           <span><strong id="metric-items">0</strong> kits</span>
@@ -61,71 +60,91 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Band -->
+    <!-- GoDaddy Centered Gradient Hero -->
     <section id="top" class="hero-band" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">Engineering Lab Services</p>
-          <h1 id="hero-heading">Lab hardware, <em>ready</em> when your circuit is.</h1>
-          <p class="hero-lead">Check live shelf stock across MSA engineering labs, book microcontrollers and test benches for up to 14 days, and track every handover without paper binders.</p>
+      <div class="container hero-center">
+        <p class="hero-eyebrow">MSA UNIVERSITY ENGINEERING LABS</p>
+        <h1 id="hero-heading">Find your components.<br>Wire your project in <em>minutes.</em></h1>
+        <p class="hero-lead">Browse live shelf counts for STM32 Blue &amp; Black Pills, precision resistors, logic ICs, oscilloscopes, and robotics kits across Labs B204, A102, C301, and D110.</p>
 
-          <form id="hero-search-form" class="hero-search-bar" role="search" aria-label="Quick hardware search">
-            <label for="hero-search-input" class="visually-hidden">Search lab hardware</label>
-            <input id="hero-search-input" type="search" placeholder="Search ESP32, Rigol oscilloscope, Basys 3 FPGA, or Lab B204...">
-            <button type="submit" class="pill-btn pill-btn-dark">Search</button>
-          </form>
+        <form id="hero-search-form" class="hero-search-capsule" role="search" aria-label="Quick component search">
+          <label for="hero-search-input" class="visually-hidden">Search hardware or electronic components</label>
+          <input id="hero-search-input" type="search" placeholder="Search STM32 Blue Pill, Black Pill, resistors, 74HC logic, or Rigol scope...">
+          <button type="submit" class="pill-btn pill-btn-dark">Search</button>
+        </form>
 
-          <div class="hero-ctas">
-            <a href="#section-loan-form" class="pill-btn pill-btn-blue">Reserve equipment</a>
-            <a href="#section-active-loans" class="pill-btn pill-btn-outline-light">Check active loans</a>
-          </div>
+        <div class="hero-chips" role="group" aria-label="Popular component shortcuts">
+          <button type="button" class="hero-chip" data-chip-q="Pill">STM32 Blue &amp; Black Pills →</button>
+          <button type="button" class="hero-chip" data-chip-q="Resistor">Resistors &amp; Passive Kits →</button>
+          <button type="button" class="hero-chip" data-chip-q="74HC">Logic ICs &amp; Breadboards →</button>
+          <button type="button" class="hero-chip" data-chip-q="Oscilloscope">Oscilloscopes &amp; DMMs →</button>
         </div>
 
-        <div class="hero-studio" aria-hidden="true">
-          <div class="studio-tile studio-tile-slate">
-            <span class="studio-room">Lab B204</span>
-            <strong>Embedded &amp; FPGA</strong>
-            <span class="studio-detail">ESP32-S3 · Basys 3 · STM32</span>
+        <!-- Fanned Preview Cards at Bottom of Hero -->
+        <div class="hero-fan" aria-hidden="true">
+          <div class="fan-card fan-card-left">
+            <span class="fan-kicker">Lab B204 · Embedded</span>
+            <strong>STM32 &amp; FPGA</strong>
+            <p>Blue Pill (F103C8T6) · Black Pill (F411CEU6) · Basys 3 · ESP32-S3</p>
           </div>
-          <div class="studio-tile studio-tile-plum">
-            <span class="studio-room">Lab A102</span>
-            <strong>Analog &amp; Scopes</strong>
-            <span class="studio-detail">Rigol 50MHz · Saleae Logic</span>
+          <div class="fan-card fan-card-center">
+            <div class="fan-center-top">
+              <span class="fan-dot"></span>
+              <span>Instant Bench Booking</span>
+            </div>
+            <strong>Reserve in 30 seconds</strong>
+            <p>Enter your 6-digit MSA ID, pick a kit, and collect it directly from the lab room.</p>
+            <div class="fan-mini-row">
+              <span>1–14 Day Window</span>
+              <span>Live SQLite Stock</span>
+            </div>
           </div>
-          <div class="studio-tile studio-tile-blue">
-            <span class="studio-room">Lab C301</span>
-            <strong>Cisco Networking</strong>
-            <span class="studio-detail">Catalyst 2960-X · MikroTik</span>
-          </div>
-          <div class="studio-tile studio-tile-stone">
-            <span class="studio-room">Lab D110</span>
-            <strong>Robotics &amp; AI</strong>
-            <span class="studio-detail">TurtleBot3 · Jetson Orin</span>
+          <div class="fan-card fan-card-right">
+            <span class="fan-kicker">Lab A102 · Electronics</span>
+            <strong>Passives &amp; Scopes</strong>
+            <p>600-pc Resistor Box · Capacitors · Op-Amps · 74HCxx · Fluke 117</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 1: Catalog (J1) -->
+    <!-- Floating GoDaddy Pill Jump Nav -->
+    <div class="jump-nav-wrap">
+      <nav class="jump-nav-pill" aria-label="Section shortcuts">
+        <a href="#top" class="jump-up" aria-label="Back to top">↑</a>
+        <a href="#section-catalog" class="jump-active">Browse Gear</a>
+        <a href="#section-loan-form">Reserve Kit</a>
+        <a href="#section-active-loans">On the Bench</a>
+        <a href="#section-staff">Staff Desk</a>
+        <a href="#section-faq">FAQs</a>
+      </nav>
+    </div>
+
+    <!-- Band 1: Equipment & Component Catalog (J1) -->
     <section id="section-catalog" class="band band-white" aria-labelledby="heading-catalog">
       <div class="container">
-        <div class="editorial-head">
-          <h2 id="heading-catalog">Browse the shelves.</h2>
-          <p>Live unit counts from each lab room. Pick a kit to inspect its specifications or reserve it directly for coursework.</p>
+        <div class="center-head">
+          <h2 id="heading-catalog">Lab hardware &amp; components built for your coursework</h2>
+          <p>Filter by laboratory category, search by microcontroller or component value, and inspect live shelf counts before visiting the lab.</p>
         </div>
 
-        <div class="cat-pills" role="group" aria-label="Filter by lab category">
-          <button type="button" class="cat-pill is-active" data-category="">All Gear</button>
-          <button type="button" class="cat-pill" data-category="Embedded Systems">Embedded Systems</button>
-          <button type="button" class="cat-pill" data-category="Electronics">Electronics</button>
-          <button type="button" class="cat-pill" data-category="Networking">Networking</button>
-          <button type="button" class="cat-pill" data-category="Robotics">Robotics</button>
+        <div class="cat-track-wrap">
+          <div class="cat-pills" role="group" aria-label="Filter by lab category">
+            <button type="button" class="cat-pill is-active" data-category="">
+              <span>All Gear</span>
+              <span id="cat-all-badge" class="mint-tag">24 KITS</span>
+            </button>
+            <button type="button" class="cat-pill" data-category="Embedded Systems">Embedded Systems</button>
+            <button type="button" class="cat-pill" data-category="Electronics">Electronics</button>
+            <button type="button" class="cat-pill" data-category="Networking">Networking</button>
+            <button type="button" class="cat-pill" data-category="Robotics">Robotics</button>
+          </div>
         </div>
 
         <form id="catalog-filter-form" class="toolbar-row" role="search" aria-label="Filter equipment catalog">
           <div class="form-field toolbar-search">
             <label for="filter-q">Keyword Search</label>
-            <input id="filter-q" name="q" type="search" placeholder="Model, asset code, or specification (e.g., ESP32, Oscilloscope)...">
+            <input id="filter-q" name="q" type="search" placeholder="Search Blue Pill, Black Pill, resistor, 74HC, ESP32, Rigol...">
           </div>
 
           <div class="form-field toolbar-select">
@@ -145,7 +164,7 @@
           </div>
 
           <div class="toolbar-actions">
-            <button id="reset-filters-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm">Reset Filters</button>
+            <button id="reset-filters-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm">Reset</button>
           </div>
         </form>
 
@@ -154,8 +173,8 @@
         <div id="equipment-grid" class="equipment-grid" aria-live="polite"></div>
 
         <div id="equipment-empty" class="empty-block" hidden>
-          <h3>No kits match that search.</h3>
-          <p>Clear your keyword filter or turn off In Stock Only to view every laboratory shelf.</p>
+          <h3>No components or kits match that search.</h3>
+          <p>Clear your keyword filter or turn off In Stock Only to view all laboratory stock.</p>
           <button id="empty-reset-btn" type="button" class="pill-btn pill-btn-dark pill-btn-sm">Show All Equipment</button>
         </div>
       </div>
@@ -164,22 +183,23 @@
     <!-- Band 2: Request Equipment Loan (J2) -->
     <section id="section-loan-form" class="band band-stone" aria-labelledby="heading-loan-form">
       <div class="container reserve-split">
-        <div class="reserve-intro">
+        <div class="dark-policy-card">
+          <span class="mint-tag">NO SIGN-UP REQUIRED</span>
           <h2 id="heading-loan-form">Reserve a kit for up to 14 days.</h2>
-          <p>Submit your university details below. Every request is checked on the server against live shelf stock before saving a pending booking.</p>
+          <p>MSA students submit borrowing requests directly using their 6-digit university ID—no account registration needed. Every submission is validated on the server against live shelf stock.</p>
 
-          <dl class="policy-list">
+          <dl class="dark-policy-list">
             <div>
-              <dt>Loan window</dt>
+              <dt>Loan Window</dt>
               <dd>1 to 14 calendar days from today</dd>
             </div>
             <div>
-              <dt>Eligibility</dt>
-              <dd>6-digit MSA Student ID and @msa.edu.eg address</dd>
+              <dt>Student Verification</dt>
+              <dd>6-digit MSA ID &amp; @msa.edu.eg email</dd>
             </div>
             <div>
-              <dt>Bench pickup</dt>
-              <dd>Present your student card in the listed lab room</dd>
+              <dt>Bench Handover</dt>
+              <dd>Show your university ID in the listed lab room</dd>
             </div>
           </dl>
         </div>
@@ -205,7 +225,7 @@
             </div>
 
             <div class="form-field">
-              <label for="loan-equipment-id">Equipment Item <span aria-hidden="true">*</span></label>
+              <label for="loan-equipment-id">Equipment / Component Kit <span aria-hidden="true">*</span></label>
               <select id="loan-equipment-id" name="equipmentId" required>
                 <option value="">Select equipment kit...</option>
               </select>
@@ -228,11 +248,11 @@
 
             <div class="form-field form-field-wide">
               <label for="loan-purpose">Lab / Project Purpose (Optional)</label>
-              <input id="loan-purpose" name="purpose" type="text" placeholder="Embedded telemetry node for Lab B204">
+              <input id="loan-purpose" name="purpose" type="text" placeholder="STM32 Blue Pill PWM driver &amp; resistor divider test">
             </div>
 
             <div class="form-submit-row">
-              <button id="loan-submit-btn" type="submit" class="pill-btn pill-btn-blue">Reserve equipment</button>
+              <button id="loan-submit-btn" type="submit" class="pill-btn pill-btn-violet">Reserve Kit</button>
               <button id="loan-clear-btn" type="reset" class="pill-btn pill-btn-outline-dark">Clear</button>
             </div>
           </form>
@@ -243,13 +263,13 @@
     <!-- Band 3: Active / Student Loan Tracker -->
     <section id="section-active-loans" class="band band-white" aria-labelledby="heading-active-loans">
       <div class="container">
-        <div class="editorial-head">
-          <h2 id="heading-active-loans">Currently out on the bench.</h2>
-          <p>See which kits are checked out right now, or enter your 6-digit Student ID to track pending, approved, and returned loans.</p>
+        <div class="center-head">
+          <h2 id="heading-active-loans">Currently out on the bench</h2>
+          <p>Check which kits are actively checked out across MSA labs, or enter your 6-digit Student ID to view your personal borrowing status.</p>
         </div>
 
         <div id="tracker-banner" class="notice notice-info" role="status" aria-live="polite">
-          Showing all currently checked-out equipment across the lab. Sign in as a student or enter your 6-digit Student ID to view your personal loan history.
+          Showing all currently checked-out equipment across the lab. Sign in or enter your 6-digit Student ID to view your personal loan history.
         </div>
 
         <div class="tracker-controls-bar">
@@ -284,20 +304,20 @@
 
         <div id="tracker-loans-empty" class="empty-block" hidden>
           <h3>No matching loan records.</h3>
-          <p>Clear the Student ID filter or switch view mode to inspect all active bench checkouts.</p>
+          <p>Clear the Student ID filter or switch view mode to inspect active bench checkouts.</p>
         </div>
       </div>
     </section>
 
-    <!-- Band 4: Staff Review & Inventory CRUD (J3) -->
+    <!-- Band 4: GoDaddy Black Promo Banner + Staff Workspace (J3) -->
     <section id="section-staff" class="staff-section" aria-labelledby="heading-staff">
-      <div class="staff-banner-dark">
-        <div class="container staff-banner-inner">
+      <div class="promo-dark-banner">
+        <div class="container promo-dark-inner">
           <div>
-            <p class="staff-tag">Lab Technician Workspace</p>
+            <span class="mint-tag">TECHNICIAN WORKSPACE</span>
             <h2 id="heading-staff">Approve checkouts, log returns, and manage shelf stock.</h2>
           </div>
-          <button id="staff-open-auth-btn" type="button" class="pill-btn pill-btn-outline-light">Technician Sign In</button>
+          <button id="staff-open-auth-btn" type="button" class="rect-outline-light-btn">Technician Sign In</button>
         </div>
       </div>
 
@@ -374,11 +394,39 @@
                   <input id="equip-specs" name="specs" type="text" placeholder="ARM Cortex-M4 180MHz, 512KB Flash, ST-LINK/V2-1" required>
                 </div>
                 <div class="form-submit-row">
-                  <button id="equip-save-btn" type="submit" class="pill-btn pill-btn-blue">Add Equipment Item</button>
+                  <button id="equip-save-btn" type="submit" class="pill-btn pill-btn-violet">Add Equipment Item</button>
                   <button id="equip-cancel-edit-btn" type="button" class="pill-btn pill-btn-outline-dark" hidden>Cancel Edit</button>
                 </div>
               </form>
             </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: GoDaddy Hairline FAQ Section -->
+    <section id="section-faq" class="band band-white" aria-labelledby="heading-faq">
+      <div class="container faq-container">
+        <div class="center-head">
+          <h2 id="heading-faq">MSA Lab Lending FAQ</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do MSA students need to create an account to borrow hardware?</summary>
+            <p>No. Students submit requests directly in the Reserve section using their 6-digit MSA Student ID and @msa.edu.eg email. Only lab technicians require authenticated staff accounts to approve checkouts and update inventory, while an optional student sandbox account lets you test role-based access enforcement.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between the STM32 Blue Pill and Black Pill kits?</summary>
+            <p>The STM32F103C8T6 Blue Pill (EMB-104) runs an ARM Cortex-M3 core at 72MHz with 64KB Flash—ideal for introductory embedded timers, UART, and I2C labs. The STM32F411CEU6 Black Pill (EMB-105) steps up to a 100MHz Cortex-M4F with hardware floating-point unit, 512KB Flash, and native USB-C DFU flashing for DSP and RTOS coursework.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are passive components like resistors, capacitors, and 74HC logic gates included?</summary>
+            <p>Yes. Lab A102 and Lab A104 stock complete 600-piece 1% metal-film resistor drawers (ELC-204), ceramic and electrolytic capacitor/inductor kits (ELC-205), analog op-amp/555/MOSFET packs (ELC-206), 74HCxx logic gates with 830-point breadboards (ELC-207), and LED/potentiometer kits (ELC-208).</p>
+          </details>
+          <details class="faq-item">
+            <summary>How long can I keep a lab kit and how are returns verified?</summary>
+            <p>Standard coursework loans run between 1 and 14 calendar days. When you bring the kit back to the lab room, the technician records the return in the Staff Desk, immediately restoring available shelf stock in SQLite.</p>
           </details>
         </div>
       </div>
@@ -389,8 +437,8 @@
   <dialog id="auth-dialog" class="modal-dialog" aria-labelledby="auth-dialog-title">
     <div class="modal-header">
       <div>
-        <p class="modal-kicker">LabGear Session</p>
-        <h2 id="auth-dialog-title">Sign in to LabGear</h2>
+        <p class="modal-kicker">LabGear Access</p>
+        <h2 id="auth-dialog-title">Sign in</h2>
       </div>
       <button id="auth-close-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm" aria-label="Close sign-in modal">Close</button>
     </div>
@@ -415,7 +463,7 @@
       </div>
 
       <div class="modal-footer">
-        <button id="login-submit-btn" type="submit" class="pill-btn pill-btn-blue">Sign in</button>
+        <button id="login-submit-btn" type="submit" class="pill-btn pill-btn-violet">Sign in</button>
       </div>
     </form>
   </dialog>
@@ -450,7 +498,7 @@
       </div>
     </div>
     <div class="modal-footer">
-      <button id="detail-borrow-btn" type="button" class="pill-btn pill-btn-blue">Reserve This Kit</button>
+      <button id="detail-borrow-btn" type="button" class="pill-btn pill-btn-violet">Reserve This Kit</button>
     </div>
   </dialog>
 
@@ -458,24 +506,23 @@
     <div class="container footer-grid">
       <div>
         <div class="footer-brand">
-          <span class="brand-square brand-square-footer" aria-hidden="true">Lg</span>
-          <strong>LabGear</strong>
+          <span class="brand-mark" aria-hidden="true">Lg</span>
+          <strong>LabGear · MSA University</strong>
         </div>
-        <p class="footer-note">University Engineering Lab Equipment Lending &amp; Inventory ServiceHub · Faculty of Engineering, MSA University.</p>
+        <p class="footer-note">Faculty of Engineering Lab Hardware &amp; Component Lending ServiceHub. Built with Express 5, SQLite, and semantic HTML5.</p>
       </div>
       <div>
-        <h3>Laboratories</h3>
+        <h3>Engineering Labs</h3>
         <ul>
-          <li>Lab B204 / B205 — Embedded &amp; FPGA</li>
-          <li>Lab A102 / A104 — Analog &amp; Test Instruments</li>
-          <li>Lab C301 — Cisco &amp; MikroTik Networking</li>
-          <li>Lab D110 — Robotics &amp; Edge AI</li>
+          <li>Lab B204 / B205 — STM32, FPGA, Arduino &amp; RPi</li>
+          <li>Lab A102 / A104 — Resistors, Passives, Logic &amp; Scopes</li>
+          <li>Lab C301 — Cisco, LoRa &amp; Networking Toolkits</li>
+          <li>Lab D110 — Robotics, Sensors &amp; Jetson AI</li>
         </ul>
       </div>
       <div>
-        <h3>Course &amp; Team</h3>
-        <p>CSE362c / CSE5531 · Fall 2026 · Lecture Group B</p>
-        <p>Ramy Emad Adel (241897) &amp; Youssef Basem Badie (240919)</p>
+        <h3>CSE362c / CSE5531 · Fall 2026</h3>
+        <p>Lecture Group B — Ramy Emad Adel (241897) &amp; Youssef Basem Badie (240919)</p>
         <p><a href="https://github.com/Ramyprojs/LabGear" target="_blank" rel="noopener noreferrer">github.com/Ramyprojs/LabGear</a></p>
       </div>
     </div>
