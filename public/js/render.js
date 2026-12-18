@@ -36,29 +36,32 @@ export function renderMetrics(currentState) {
 
 export function renderAuth(currentState) {
   const badge = document.getElementById('auth-badge');
-  const loginForm = document.getElementById('login-form');
+  const openAuthBtn = document.getElementById('open-auth-btn');
+  const staffOpenAuthBtn = document.getElementById('staff-open-auth-btn');
   const logoutBtn = document.getElementById('logout-btn');
   const staffBanner = document.getElementById('staff-access-banner');
 
   if (currentState.user) {
-    badge.textContent = `Signed in: ${currentState.user.displayName} (${currentState.user.role})`;
-    badge.className = currentState.user.role === 'staff' ? 'badge badge-returned' : 'badge badge-checked-out';
-    loginForm.hidden = true;
+    badge.textContent = `${currentState.user.displayName} (${currentState.user.role})`;
+    badge.hidden = false;
+    if (openAuthBtn) openAuthBtn.hidden = true;
+    if (staffOpenAuthBtn) staffOpenAuthBtn.hidden = currentState.user.role === 'staff';
     logoutBtn.hidden = false;
 
     if (currentState.user.role === 'staff') {
-      staffBanner.className = 'banner banner-success';
+      staffBanner.className = 'notice notice-success';
       staffBanner.textContent = `Staff authorization active (${currentState.user.username}). You can approve checkouts, reject requests, record returns, and manage inventory.`;
     } else {
-      staffBanner.className = 'banner banner-info';
+      staffBanner.className = 'notice notice-info';
       staffBanner.textContent = `Signed in as student (${currentState.user.username}). Staff actions remain protected by server-side RBAC (HTTP 403 Forbidden).`;
     }
   } else {
-    badge.textContent = 'Anonymous Viewer';
-    badge.className = 'badge badge-neutral';
-    loginForm.hidden = false;
+    badge.textContent = '';
+    badge.hidden = true;
+    if (openAuthBtn) openAuthBtn.hidden = false;
+    if (staffOpenAuthBtn) staffOpenAuthBtn.hidden = false;
     logoutBtn.hidden = true;
-    staffBanner.className = 'banner banner-info';
+    staffBanner.className = 'notice notice-info';
     staffBanner.textContent =
       'Viewing in read-only mode. Sign in with a Lab Staff account (e.g., tech.ahmed) to approve checkouts, record returns, or edit inventory.';
   }
@@ -74,12 +77,12 @@ export function renderCatalog(currentState, handlers) {
   const items = currentState.catalog;
   if (items.length === 0) {
     empty.hidden = false;
-    statusLine.textContent = 'Showing 0 matching equipment kits.';
+    statusLine.textContent = '0 kits matching current filters.';
     return;
   }
 
   empty.hidden = true;
-  statusLine.textContent = `Showing ${items.length} matching hardware kit${items.length === 1 ? '' : 's'}.`;
+  statusLine.textContent = `${items.length} hardware kit${items.length === 1 ? '' : 's'} available to inspect or reserve.`;
 
   const isStaff = currentState.user?.role === 'staff';
 
@@ -92,38 +95,38 @@ export function renderCatalog(currentState, handlers) {
 
     const body = el('div');
     body.appendChild(el('h3', '', item.name));
-    body.appendChild(el('p', 'equip-room', `Location: ${item.labRoom}`));
+    body.appendChild(el('p', 'equip-room', item.labRoom));
     body.appendChild(el('p', 'equip-specs', item.specs));
 
     const stockRow = el('div', 'equip-stock-row');
     const stockText = item.availableStock > 0
-      ? `Available: ${item.availableStock} / ${item.totalStock}`
-      : `Out of Stock (0 / ${item.totalStock})`;
+      ? `${item.availableStock} of ${item.totalStock} in stock`
+      : `Out of stock (0 of ${item.totalStock})`;
     stockRow.appendChild(el('span', item.availableStock > 0 ? 'stock-ok' : 'stock-zero', stockText));
     const loanedOut = Math.max(0, Number(item.totalStock) - Number(item.availableStock));
     if (loanedOut > 0) {
-      stockRow.appendChild(el('span', 'stock-loaned-pill', `Loaned Out: ${loanedOut}`));
+      stockRow.appendChild(el('span', 'stock-loaned-pill', `${loanedOut} on loan`));
     }
 
     const actions = el('div', 'equip-actions');
-    const inspectBtn = el('button', 'btn btn-secondary btn-sm', 'Inspect Details');
-    inspectBtn.type = 'button';
-    inspectBtn.addEventListener('click', () => handlers.onInspect(item.id));
-    actions.appendChild(inspectBtn);
-
-    const requestBtn = el('button', 'btn btn-primary btn-sm', 'Request Loan');
+    const requestBtn = el('button', 'pill-btn pill-btn-dark pill-btn-sm', 'Reserve');
     requestBtn.type = 'button';
     requestBtn.disabled = item.availableStock === 0;
     requestBtn.addEventListener('click', () => handlers.onSelectForLoan(item.id));
     actions.appendChild(requestBtn);
 
+    const inspectBtn = el('button', 'pill-btn pill-btn-outline-dark pill-btn-sm', 'Specs');
+    inspectBtn.type = 'button';
+    inspectBtn.addEventListener('click', () => handlers.onInspect(item.id));
+    actions.appendChild(inspectBtn);
+
     if (isStaff) {
-      const editBtn = el('button', 'btn btn-secondary btn-sm', 'Edit');
+      const editBtn = el('button', 'pill-btn pill-btn-outline-dark pill-btn-sm', 'Edit');
       editBtn.type = 'button';
       editBtn.addEventListener('click', () => handlers.onEditEquipment(item));
       actions.appendChild(editBtn);
 
-      const delBtn = el('button', 'btn btn-danger btn-sm', 'Delete');
+      const delBtn = el('button', 'pill-btn pill-btn-danger pill-btn-sm', 'Delete');
       delBtn.type = 'button';
       delBtn.addEventListener('click', () => handlers.onDeleteEquipment(item));
       actions.appendChild(delBtn);
@@ -219,14 +222,14 @@ export function renderLoans(currentState, handlers) {
 
     const btns = el('div', 'loan-action-buttons');
     if (loan.status === 'Pending') {
-      const approveBtn = el('button', 'btn btn-primary btn-sm', 'Approve & Check Out');
+      const approveBtn = el('button', 'pill-btn pill-btn-blue pill-btn-sm', 'Approve & Check Out');
       approveBtn.type = 'button';
       approveBtn.disabled = !isStaff;
       approveBtn.addEventListener('click', () =>
         handlers.onTransitionLoan(loan.id, 'Checked Out', noteInput.value)
       );
 
-      const rejectBtn = el('button', 'btn btn-secondary btn-sm', 'Reject');
+      const rejectBtn = el('button', 'pill-btn pill-btn-outline-dark pill-btn-sm', 'Reject');
       rejectBtn.type = 'button';
       rejectBtn.disabled = !isStaff;
       rejectBtn.addEventListener('click', () =>
@@ -234,7 +237,7 @@ export function renderLoans(currentState, handlers) {
       );
       btns.append(approveBtn, rejectBtn);
     } else if (loan.status === 'Checked Out') {
-      const returnBtn = el('button', 'btn btn-primary btn-sm', 'Record Return');
+      const returnBtn = el('button', 'pill-btn pill-btn-dark pill-btn-sm', 'Record Return');
       returnBtn.type = 'button';
       returnBtn.disabled = !isStaff;
       returnBtn.addEventListener('click', () =>
@@ -243,7 +246,7 @@ export function renderLoans(currentState, handlers) {
       btns.append(returnBtn);
     }
 
-    const delBtn = el('button', 'btn btn-danger btn-sm', 'Delete');
+    const delBtn = el('button', 'pill-btn pill-btn-danger pill-btn-sm', 'Delete');
     delBtn.type = 'button';
     delBtn.disabled = !isStaff;
     delBtn.addEventListener('click', () => handlers.onDeleteLoan(loan.id));
@@ -267,13 +270,13 @@ export function renderLoanTracker(currentState) {
   const checkedOutCount = matching.filter((l) => l.status === 'Checked Out').length;
 
   if (currentState.user?.role === 'student' && currentState.user.studentId && sid === currentState.user.studentId) {
-    banner.className = 'banner banner-success';
+    banner.className = 'notice notice-success';
     banner.textContent = `Showing loans for ${currentState.user.displayName} (Student ID: ${sid}) — ${checkedOutCount} currently Checked Out, ${matching.length} total record(s).`;
   } else if (sid) {
-    banner.className = 'banner banner-info';
+    banner.className = 'notice notice-info';
     banner.textContent = `Filtering loans for Student ID ${sid} — ${checkedOutCount} currently Checked Out, ${matching.length} matching record(s).`;
   } else {
-    banner.className = 'banner banner-info';
+    banner.className = 'notice notice-info';
     banner.textContent = `Showing ${matching.length} record(s) across the lab (${checkedOutCount} currently Checked Out). Sign in as a student or enter your 6-digit Student ID to view your personal loans.`;
   }
 

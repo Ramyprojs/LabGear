@@ -3,334 +3,433 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LabGear Hub — Engineering Lab Equipment Lending &amp; Inventory ServiceHub</title>
+  <title>LabGear — Engineering Lab Hardware &amp; Equipment Lending</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-block">
-        <div class="brand-mark" aria-hidden="true">LG</div>
-        <div>
-          <h1>LabGear Hub</h1>
-          <p class="brand-subtitle">Engineering Lab Equipment Lending &amp; Inventory ServiceHub · MSA University</p>
+    <div class="header-primary">
+      <div class="container header-primary-inner">
+        <div class="header-left">
+          <a href="#top" class="brand-lockup" aria-label="LabGear home">
+            <span class="brand-square" aria-hidden="true">Lg</span>
+            <span class="brand-name">LabGear</span>
+          </a>
+          <span class="header-divider" aria-hidden="true"></span>
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <a href="#section-catalog">Catalog</a>
+            <a href="#section-loan-form">Reserve</a>
+            <a href="#section-active-loans">On the Bench</a>
+            <a href="#section-staff">Staff Desk</a>
+          </nav>
+        </div>
+
+        <div class="header-actions">
+          <span id="auth-badge" class="auth-status-text" hidden></span>
+          <a href="#section-loan-form" class="pill-btn pill-btn-dark pill-btn-sm">Reserve a kit</a>
+          <button id="open-auth-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm">Sign in</button>
+          <button id="logout-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm" hidden>Sign out</button>
         </div>
       </div>
+    </div>
 
-      <nav class="primary-nav" aria-label="Primary sections">
-        <a href="#section-catalog">Catalog (J1)</a>
-        <a href="#section-loan-form">Request Loan (J2)</a>
-        <a href="#section-active-loans">Active / My Loans</a>
-        <a href="#section-staff">Staff Review (J3)</a>
-      </nav>
+    <div class="header-secondary">
+      <div class="container header-secondary-inner">
+        <p class="breadcrumb-line">
+          <span>MSA University</span>
+          <span aria-hidden="true">/</span>
+          <span>Faculty of Engineering</span>
+          <span aria-hidden="true">/</span>
+          <strong>Hardware Lending</strong>
+        </p>
 
-      <section id="auth-panel" class="auth-panel" aria-label="Session authentication">
-        <div class="auth-status-row">
-          <span id="auth-badge" class="badge badge-neutral">Anonymous Viewer</span>
-          <button id="logout-btn" type="button" class="btn btn-secondary btn-sm" hidden>Sign Out</button>
+        <div class="telemetry-strip" aria-label="Live inventory telemetry">
+          <span><strong id="metric-items">0</strong> kits</span>
+          <span aria-hidden="true">·</span>
+          <span><strong id="metric-units">0</strong> available</span>
+          <span aria-hidden="true">·</span>
+          <span><strong id="metric-loaned-units">0</strong> on loan</span>
+          <span aria-hidden="true">·</span>
+          <span><strong id="metric-pending">0</strong> pending</span>
+          <span aria-hidden="true">·</span>
+          <span><strong id="metric-out-of-stock">0</strong> out of stock</span>
         </div>
-
-        <form id="login-form" class="login-form" novalidate>
-          <div class="login-fields">
-            <div class="field-compact">
-              <label for="login-username">Username</label>
-              <input id="login-username" name="username" type="text" autocomplete="username" placeholder="tech.ahmed" required>
-            </div>
-            <div class="field-compact">
-              <label for="login-password">Password</label>
-              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
-            </div>
-            <button id="login-submit-btn" type="submit" class="btn btn-primary btn-sm">Sign In</button>
-          </div>
-          <div class="demo-creds-row">
-            <span class="hint-text">Sandbox accounts:</span>
-            <button id="fill-staff-btn" type="button" class="btn-link">Staff (tech.ahmed)</button>
-            <button id="fill-student-btn" type="button" class="btn-link">Student (student.ramy)</button>
-          </div>
-          <p id="auth-error" role="alert" class="field-error" hidden></p>
-        </form>
-      </section>
+      </div>
     </div>
   </header>
 
-  <main id="main-content" class="container main-layout">
-    <section aria-label="Live inventory summary" class="metrics-strip">
-      <article class="metric-card">
-        <span class="metric-label">Matching Items</span>
-        <strong id="metric-items" class="metric-value">0</strong>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">Total Available Units</span>
-        <strong id="metric-units" class="metric-value">0</strong>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">Out-of-Stock Items</span>
-        <strong id="metric-out-of-stock" class="metric-value">0</strong>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">Pending Loan Requests</span>
-        <strong id="metric-pending" class="metric-value">0</strong>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">Currently Loaned Units</span>
-        <strong id="metric-loaned-units" class="metric-value">0</strong>
-      </article>
-    </section>
+  <main id="main-content">
+    <!-- Hero Band -->
+    <section id="top" class="hero-band" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Engineering Lab Services</p>
+          <h1 id="hero-heading">Lab hardware, <em>ready</em> when your circuit is.</h1>
+          <p class="hero-lead">Check live shelf stock across MSA engineering labs, book microcontrollers and test benches for up to 14 days, and track every handover without paper binders.</p>
 
-    <!-- Journey 1: Browse or Discover -->
-    <section id="section-catalog" class="panel" aria-labelledby="heading-catalog">
-      <div class="panel-header">
-        <div>
-          <span class="journey-tag">Journey J1</span>
-          <h2 id="heading-catalog">Hardware Equipment Catalog</h2>
-          <p class="panel-desc">Browse real-time lab inventory, search by model or specification, and filter by lab category or stock availability.</p>
-        </div>
-      </div>
+          <form id="hero-search-form" class="hero-search-bar" role="search" aria-label="Quick hardware search">
+            <label for="hero-search-input" class="visually-hidden">Search lab hardware</label>
+            <input id="hero-search-input" type="search" placeholder="Search ESP32, Rigol oscilloscope, Basys 3 FPGA, or Lab B204...">
+            <button type="submit" class="pill-btn pill-btn-dark">Search</button>
+          </form>
 
-      <form id="catalog-filter-form" class="filter-toolbar" role="search" aria-label="Filter equipment catalog">
-        <div class="form-field">
-          <label for="filter-q">Keyword Search</label>
-          <input id="filter-q" name="q" type="search" placeholder="Search item, code, or specs (e.g., ESP32, Oscilloscope)...">
+          <div class="hero-ctas">
+            <a href="#section-loan-form" class="pill-btn pill-btn-blue">Reserve equipment</a>
+            <a href="#section-active-loans" class="pill-btn pill-btn-outline-light">Check active loans</a>
+          </div>
         </div>
 
-        <div class="form-field">
-          <label for="filter-category">Lab Category</label>
-          <select id="filter-category" name="category">
-            <option value="">All Categories</option>
-            <option value="Embedded Systems">Embedded Systems</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Networking">Networking</option>
-            <option value="Robotics">Robotics</option>
-          </select>
+        <div class="hero-studio" aria-hidden="true">
+          <div class="studio-tile studio-tile-slate">
+            <span class="studio-room">Lab B204</span>
+            <strong>Embedded &amp; FPGA</strong>
+            <span class="studio-detail">ESP32-S3 · Basys 3 · STM32</span>
+          </div>
+          <div class="studio-tile studio-tile-plum">
+            <span class="studio-room">Lab A102</span>
+            <strong>Analog &amp; Scopes</strong>
+            <span class="studio-detail">Rigol 50MHz · Saleae Logic</span>
+          </div>
+          <div class="studio-tile studio-tile-blue">
+            <span class="studio-room">Lab C301</span>
+            <strong>Cisco Networking</strong>
+            <span class="studio-detail">Catalyst 2960-X · MikroTik</span>
+          </div>
+          <div class="studio-tile studio-tile-stone">
+            <span class="studio-room">Lab D110</span>
+            <strong>Robotics &amp; AI</strong>
+            <span class="studio-detail">TurtleBot3 · Jetson Orin</span>
+          </div>
         </div>
-
-        <div class="form-field checkbox-field">
-          <input id="filter-instock" name="inStock" type="checkbox">
-          <label for="filter-instock">In Stock Only</label>
-        </div>
-
-        <div class="form-actions-inline">
-          <button id="reset-filters-btn" type="button" class="btn btn-secondary">Reset Filters</button>
-        </div>
-      </form>
-
-      <p id="catalog-status" role="status" aria-live="polite" class="status-line">Loading equipment catalog...</p>
-
-      <div id="equipment-grid" class="equipment-grid" aria-live="polite"></div>
-
-      <div id="equipment-empty" class="empty-state" hidden>
-        <h3>No matching hardware kits found</h3>
-        <p>Try clearing your keyword search or disabling the "In Stock Only" filter to view all laboratory hardware.</p>
-        <button id="empty-reset-btn" type="button" class="btn btn-secondary">Show All Equipment</button>
       </div>
     </section>
 
-    <!-- Journey 2: Create or Submit -->
-    <section id="section-loan-form" class="panel" aria-labelledby="heading-loan-form">
-      <div class="panel-header">
-        <div>
-          <span class="journey-tag">Journey J2</span>
-          <h2 id="heading-loan-form">Request Equipment Loan</h2>
-          <p class="panel-desc">Submit a validated borrowing request for coursework or graduation projects (maximum 14-day loan window).</p>
-        </div>
-      </div>
-
-      <div id="loan-error" role="alert" class="banner banner-error" hidden></div>
-      <div id="loan-confirmation" role="status" aria-live="polite" class="banner banner-success" hidden></div>
-
-      <form id="loan-form" class="form-grid" novalidate>
-        <div class="form-field">
-          <label for="loan-student-name">Full Name <span aria-hidden="true">*</span></label>
-          <input id="loan-student-name" name="studentName" type="text" placeholder="e.g., Ramy Emad Adel" required>
+    <!-- Band 1: Catalog (J1) -->
+    <section id="section-catalog" class="band band-white" aria-labelledby="heading-catalog">
+      <div class="container">
+        <div class="editorial-head">
+          <h2 id="heading-catalog">Browse the shelves.</h2>
+          <p>Live unit counts from each lab room. Pick a kit to inspect its specifications or reserve it directly for coursework.</p>
         </div>
 
-        <div class="form-field">
-          <label for="loan-student-id">Student ID (6 digits) <span aria-hidden="true">*</span></label>
-          <input id="loan-student-id" name="studentId" type="text" inputmode="numeric" maxlength="6" placeholder="e.g., 241897" required>
+        <div class="cat-pills" role="group" aria-label="Filter by lab category">
+          <button type="button" class="cat-pill is-active" data-category="">All Gear</button>
+          <button type="button" class="cat-pill" data-category="Embedded Systems">Embedded Systems</button>
+          <button type="button" class="cat-pill" data-category="Electronics">Electronics</button>
+          <button type="button" class="cat-pill" data-category="Networking">Networking</button>
+          <button type="button" class="cat-pill" data-category="Robotics">Robotics</button>
         </div>
 
-        <div class="form-field">
-          <label for="loan-student-email">University Email <span aria-hidden="true">*</span></label>
-          <input id="loan-student-email" name="studentEmail" type="email" placeholder="e.g., ramy.emad1@msa.edu.eg" required>
+        <form id="catalog-filter-form" class="toolbar-row" role="search" aria-label="Filter equipment catalog">
+          <div class="form-field toolbar-search">
+            <label for="filter-q">Keyword Search</label>
+            <input id="filter-q" name="q" type="search" placeholder="Model, asset code, or specification (e.g., ESP32, Oscilloscope)...">
+          </div>
+
+          <div class="form-field toolbar-select">
+            <label for="filter-category">Lab Category</label>
+            <select id="filter-category" name="category">
+              <option value="">All Categories</option>
+              <option value="Embedded Systems">Embedded Systems</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Networking">Networking</option>
+              <option value="Robotics">Robotics</option>
+            </select>
+          </div>
+
+          <div class="checkbox-field">
+            <input id="filter-instock" name="inStock" type="checkbox">
+            <label for="filter-instock">In Stock Only</label>
+          </div>
+
+          <div class="toolbar-actions">
+            <button id="reset-filters-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm">Reset Filters</button>
+          </div>
+        </form>
+
+        <p id="catalog-status" role="status" aria-live="polite" class="status-caption">Loading equipment catalog...</p>
+
+        <div id="equipment-grid" class="equipment-grid" aria-live="polite"></div>
+
+        <div id="equipment-empty" class="empty-block" hidden>
+          <h3>No kits match that search.</h3>
+          <p>Clear your keyword filter or turn off In Stock Only to view every laboratory shelf.</p>
+          <button id="empty-reset-btn" type="button" class="pill-btn pill-btn-dark pill-btn-sm">Show All Equipment</button>
         </div>
-
-        <div class="form-field">
-          <label for="loan-equipment-id">Equipment Item <span aria-hidden="true">*</span></label>
-          <select id="loan-equipment-id" name="equipmentId" required>
-            <option value="">Select equipment kit...</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="loan-quantity">Requested Quantity <span aria-hidden="true">*</span></label>
-          <input id="loan-quantity" name="requestedQuantity" type="number" min="1" step="1" value="1" required>
-        </div>
-
-        <div class="form-field">
-          <label for="loan-course-code">Course Code <span aria-hidden="true">*</span></label>
-          <input id="loan-course-code" name="courseCode" type="text" placeholder="e.g., CSE362c" required>
-        </div>
-
-        <div class="form-field">
-          <label for="loan-return-date">Expected Return Date <span aria-hidden="true">*</span></label>
-          <input id="loan-return-date" name="expectedReturnDate" type="date" required>
-        </div>
-
-        <div class="form-field form-field-wide">
-          <label for="loan-purpose">Lab / Project Purpose (Optional)</label>
-          <input id="loan-purpose" name="purpose" type="text" placeholder="e.g., Embedded systems telemetry prototype for Lab B204">
-        </div>
-
-        <div class="form-submit-row">
-          <button id="loan-submit-btn" type="submit" class="btn btn-primary">Submit Loan Request</button>
-          <button id="loan-clear-btn" type="reset" class="btn btn-secondary">Clear Form</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Active / Student Loan Tracker -->
-    <section id="section-active-loans" class="panel" aria-labelledby="heading-active-loans">
-      <div class="panel-header">
-        <div>
-          <span class="journey-tag">Loan Tracker</span>
-          <h2 id="heading-active-loans">Currently Loaned Hardware &amp; My Loans</h2>
-          <p class="panel-desc">See which hardware kits are currently checked out across the laboratory, or look up your own loan requests by Student ID.</p>
-        </div>
-      </div>
-
-      <div id="tracker-banner" class="banner banner-info" role="status" aria-live="polite">
-        Showing all currently checked-out equipment across the lab. Sign in as a student or enter your 6-digit Student ID to view your personal loan history.
-      </div>
-
-      <div class="filter-toolbar" aria-label="Filter active or personal loans">
-        <div class="form-field">
-          <label for="tracker-view-mode">Loan View</label>
-          <select id="tracker-view-mode" name="trackerMode">
-            <option value="checked-out">Currently Loaned Across Lab (Checked Out)</option>
-            <option value="mine">My Loans / Lookup by Student ID</option>
-            <option value="all">All Loan Activity</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="tracker-student-id">Student ID Filter (6 digits)</label>
-          <input id="tracker-student-id" name="trackerStudentId" type="text" inputmode="numeric" maxlength="6" placeholder="e.g., 241897">
-        </div>
-
-        <div class="form-actions-inline">
-          <button id="tracker-clear-btn" type="button" class="btn btn-secondary">Clear Student ID</button>
-        </div>
-      </div>
-
-      <div id="tracker-loans-list" class="loans-list" aria-live="polite"></div>
-
-      <div id="tracker-loans-empty" class="empty-state" hidden>
-        <h3>No matching loaned hardware records</h3>
-        <p>Try clearing the Student ID filter or switching Loan View to see all currently checked-out kits.</p>
       </div>
     </section>
 
-    <!-- Journey 3: Review or Update -->
-    <section id="section-staff" class="panel" aria-labelledby="heading-staff">
-      <div class="panel-header">
-        <div>
-          <span class="journey-tag">Journey J3</span>
-          <h2 id="heading-staff">Staff Loan Review &amp; Inventory Control</h2>
-          <p class="panel-desc">Filter loan requests, progress records through Pending, Checked Out, Rejected, and Returned states, and manage lab equipment stock.</p>
-        </div>
-      </div>
+    <!-- Band 2: Request Equipment Loan (J2) -->
+    <section id="section-loan-form" class="band band-stone" aria-labelledby="heading-loan-form">
+      <div class="container reserve-split">
+        <div class="reserve-intro">
+          <h2 id="heading-loan-form">Reserve a kit for up to 14 days.</h2>
+          <p>Submit your university details below. Every request is checked on the server against live shelf stock before saving a pending booking.</p>
 
-      <div id="staff-access-banner" class="banner banner-info" role="status">
-        Viewing in read-only mode. Sign in with a Lab Staff account (e.g., <code>tech.ahmed</code>) to approve checkouts, record returns, or edit inventory.
-      </div>
-
-      <div id="staff-feedback" role="status" aria-live="polite" class="banner" hidden></div>
-
-      <div class="filter-toolbar" aria-label="Filter loan requests">
-        <div class="form-field">
-          <label for="loan-status-filter">Filter by Loan Status</label>
-          <select id="loan-status-filter" name="status">
-            <option value="">All Statuses</option>
-            <option value="Pending">Pending</option>
-            <option value="Checked Out">Checked Out</option>
-            <option value="Returned">Returned</option>
-            <option value="Rejected">Rejected</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="loan-search-filter">Search Student or Course</label>
-          <input id="loan-search-filter" name="loanSearch" type="search" placeholder="Name, 6-digit ID, or course code...">
-        </div>
-
-        <div class="form-actions-inline">
-          <button id="refresh-loans-btn" type="button" class="btn btn-secondary">Refresh Loans</button>
-        </div>
-      </div>
-
-      <div id="loans-list" class="loans-list" aria-live="polite"></div>
-
-      <div id="loans-empty" class="empty-state" hidden>
-        <h3>No loan records match the selected filter</h3>
-        <p>Select "All Statuses" or submit a new student loan request above.</p>
-      </div>
-
-      <details id="inventory-crud-panel" class="crud-panel">
-        <summary>Staff Equipment Inventory CRUD (Add / Update / Delete Hardware)</summary>
-        <div class="crud-panel-body">
-          <div id="inventory-crud-feedback" role="status" aria-live="polite" class="banner" hidden></div>
-          <form id="equipment-crud-form" class="form-grid" novalidate>
-            <input id="equip-edit-id" type="hidden" value="">
-            <div class="form-field">
-              <label for="equip-code">Asset Code <span aria-hidden="true">*</span></label>
-              <input id="equip-code" name="code" type="text" placeholder="e.g., EMB-109" required>
+          <dl class="policy-list">
+            <div>
+              <dt>Loan window</dt>
+              <dd>1 to 14 calendar days from today</dd>
             </div>
-            <div class="form-field">
-              <label for="equip-name">Equipment Name <span aria-hidden="true">*</span></label>
-              <input id="equip-name" name="name" type="text" placeholder="e.g., STM32 Nucleo-F446RE Board" required>
+            <div>
+              <dt>Eligibility</dt>
+              <dd>6-digit MSA Student ID and @msa.edu.eg address</dd>
             </div>
+            <div>
+              <dt>Bench pickup</dt>
+              <dd>Present your student card in the listed lab room</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="surface-card">
+          <div id="loan-error" role="alert" class="notice notice-error" hidden></div>
+          <div id="loan-confirmation" role="status" aria-live="polite" class="notice notice-success" hidden></div>
+
+          <form id="loan-form" class="form-grid" novalidate>
             <div class="form-field">
-              <label for="equip-category">Category <span aria-hidden="true">*</span></label>
-              <select id="equip-category" name="category" required>
-                <option value="Embedded Systems">Embedded Systems</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Networking">Networking</option>
-                <option value="Robotics">Robotics</option>
+              <label for="loan-student-name">Full Name <span aria-hidden="true">*</span></label>
+              <input id="loan-student-name" name="studentName" type="text" placeholder="Ramy Emad Adel" required>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-student-id">Student ID (6 digits) <span aria-hidden="true">*</span></label>
+              <input id="loan-student-id" name="studentId" type="text" inputmode="numeric" maxlength="6" placeholder="241897" required>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-student-email">University Email <span aria-hidden="true">*</span></label>
+              <input id="loan-student-email" name="studentEmail" type="email" placeholder="ramy.emad1@msa.edu.eg" required>
+            </div>
+
+            <div class="form-field">
+              <label for="loan-equipment-id">Equipment Item <span aria-hidden="true">*</span></label>
+              <select id="loan-equipment-id" name="equipmentId" required>
+                <option value="">Select equipment kit...</option>
               </select>
             </div>
+
             <div class="form-field">
-              <label for="equip-room">Lab Room <span aria-hidden="true">*</span></label>
-              <input id="equip-room" name="labRoom" type="text" placeholder="e.g., Lab B204" required>
+              <label for="loan-quantity">Requested Quantity <span aria-hidden="true">*</span></label>
+              <input id="loan-quantity" name="requestedQuantity" type="number" min="1" step="1" value="1" required>
             </div>
+
             <div class="form-field">
-              <label for="equip-stock">Total Stock <span aria-hidden="true">*</span></label>
-              <input id="equip-stock" name="totalStock" type="number" min="0" step="1" value="5" required>
+              <label for="loan-course-code">Course Code <span aria-hidden="true">*</span></label>
+              <input id="loan-course-code" name="courseCode" type="text" placeholder="CSE362c" required>
             </div>
+
+            <div class="form-field">
+              <label for="loan-return-date">Expected Return Date <span aria-hidden="true">*</span></label>
+              <input id="loan-return-date" name="expectedReturnDate" type="date" required>
+            </div>
+
             <div class="form-field form-field-wide">
-              <label for="equip-specs">Technical Specifications <span aria-hidden="true">*</span></label>
-              <input id="equip-specs" name="specs" type="text" placeholder="e.g., ARM Cortex-M4 180MHz, 512KB Flash, ST-LINK/V2-1" required>
+              <label for="loan-purpose">Lab / Project Purpose (Optional)</label>
+              <input id="loan-purpose" name="purpose" type="text" placeholder="Embedded telemetry node for Lab B204">
             </div>
+
             <div class="form-submit-row">
-              <button id="equip-save-btn" type="submit" class="btn btn-primary">Add Equipment Item</button>
-              <button id="equip-cancel-edit-btn" type="button" class="btn btn-secondary" hidden>Cancel Edit</button>
+              <button id="loan-submit-btn" type="submit" class="pill-btn pill-btn-blue">Reserve equipment</button>
+              <button id="loan-clear-btn" type="reset" class="pill-btn pill-btn-outline-dark">Clear</button>
             </div>
           </form>
         </div>
-      </details>
+      </div>
+    </section>
+
+    <!-- Band 3: Active / Student Loan Tracker -->
+    <section id="section-active-loans" class="band band-white" aria-labelledby="heading-active-loans">
+      <div class="container">
+        <div class="editorial-head">
+          <h2 id="heading-active-loans">Currently out on the bench.</h2>
+          <p>See which kits are checked out right now, or enter your 6-digit Student ID to track pending, approved, and returned loans.</p>
+        </div>
+
+        <div id="tracker-banner" class="notice notice-info" role="status" aria-live="polite">
+          Showing all currently checked-out equipment across the lab. Sign in as a student or enter your 6-digit Student ID to view your personal loan history.
+        </div>
+
+        <div class="tracker-controls-bar">
+          <div class="mode-pills" role="group" aria-label="Tracker view mode">
+            <button type="button" class="mode-pill is-active" data-mode="checked-out">Checked Out</button>
+            <button type="button" class="mode-pill" data-mode="mine">My Loans</button>
+            <button type="button" class="mode-pill" data-mode="all">All Activity</button>
+          </div>
+
+          <div class="tracker-filter-inputs">
+            <div class="form-field">
+              <label for="tracker-view-mode">Loan View</label>
+              <select id="tracker-view-mode" name="trackerMode">
+                <option value="checked-out">Currently Loaned Across Lab (Checked Out)</option>
+                <option value="mine">My Loans / Lookup by Student ID</option>
+                <option value="all">All Loan Activity</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="tracker-student-id">Student ID Filter (6 digits)</label>
+              <input id="tracker-student-id" name="trackerStudentId" type="text" inputmode="numeric" maxlength="6" placeholder="241897">
+            </div>
+
+            <div class="toolbar-actions">
+              <button id="tracker-clear-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm">Clear Filter</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tracker-loans-list" class="loans-list" aria-live="polite"></div>
+
+        <div id="tracker-loans-empty" class="empty-block" hidden>
+          <h3>No matching loan records.</h3>
+          <p>Clear the Student ID filter or switch view mode to inspect all active bench checkouts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Staff Review & Inventory CRUD (J3) -->
+    <section id="section-staff" class="staff-section" aria-labelledby="heading-staff">
+      <div class="staff-banner-dark">
+        <div class="container staff-banner-inner">
+          <div>
+            <p class="staff-tag">Lab Technician Workspace</p>
+            <h2 id="heading-staff">Approve checkouts, log returns, and manage shelf stock.</h2>
+          </div>
+          <button id="staff-open-auth-btn" type="button" class="pill-btn pill-btn-outline-light">Technician Sign In</button>
+        </div>
+      </div>
+
+      <div class="band band-stone">
+        <div class="container">
+          <div id="staff-access-banner" class="notice notice-info" role="status">
+            Viewing in read-only mode. Sign in with a Lab Staff account (e.g., tech.ahmed) to approve checkouts, record returns, or edit inventory.
+          </div>
+
+          <div id="staff-feedback" role="status" aria-live="polite" class="notice" hidden></div>
+
+          <div class="toolbar-row" aria-label="Filter staff loan queue">
+            <div class="form-field toolbar-select">
+              <label for="loan-status-filter">Filter by Loan Status</label>
+              <select id="loan-status-filter" name="status">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Checked Out">Checked Out</option>
+                <option value="Returned">Returned</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div class="form-field toolbar-search">
+              <label for="loan-search-filter">Search Student or Course</label>
+              <input id="loan-search-filter" name="loanSearch" type="search" placeholder="Name, 6-digit ID, or course code...">
+            </div>
+
+            <div class="toolbar-actions">
+              <button id="refresh-loans-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm">Refresh Queue</button>
+            </div>
+          </div>
+
+          <div id="loans-list" class="loans-list" aria-live="polite"></div>
+
+          <div id="loans-empty" class="empty-block" hidden>
+            <h3>No loan records match the selected filter.</h3>
+            <p>Select All Statuses or wait for a new student loan submission.</p>
+          </div>
+
+          <details id="inventory-crud-panel" class="crud-panel">
+            <summary>Equipment Inventory Management (Add / Update / Delete Hardware)</summary>
+            <div class="crud-panel-body">
+              <div id="inventory-crud-feedback" role="status" aria-live="polite" class="notice" hidden></div>
+              <form id="equipment-crud-form" class="form-grid" novalidate>
+                <input id="equip-edit-id" type="hidden" value="">
+                <div class="form-field">
+                  <label for="equip-code">Asset Code <span aria-hidden="true">*</span></label>
+                  <input id="equip-code" name="code" type="text" placeholder="EMB-109" required>
+                </div>
+                <div class="form-field">
+                  <label for="equip-name">Equipment Name <span aria-hidden="true">*</span></label>
+                  <input id="equip-name" name="name" type="text" placeholder="STM32 Nucleo-F446RE Board" required>
+                </div>
+                <div class="form-field">
+                  <label for="equip-category">Category <span aria-hidden="true">*</span></label>
+                  <select id="equip-category" name="category" required>
+                    <option value="Embedded Systems">Embedded Systems</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Networking">Networking</option>
+                    <option value="Robotics">Robotics</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="equip-room">Lab Room <span aria-hidden="true">*</span></label>
+                  <input id="equip-room" name="labRoom" type="text" placeholder="Lab B204" required>
+                </div>
+                <div class="form-field">
+                  <label for="equip-stock">Total Stock <span aria-hidden="true">*</span></label>
+                  <input id="equip-stock" name="totalStock" type="number" min="0" step="1" value="5" required>
+                </div>
+                <div class="form-field form-field-wide">
+                  <label for="equip-specs">Technical Specifications <span aria-hidden="true">*</span></label>
+                  <input id="equip-specs" name="specs" type="text" placeholder="ARM Cortex-M4 180MHz, 512KB Flash, ST-LINK/V2-1" required>
+                </div>
+                <div class="form-submit-row">
+                  <button id="equip-save-btn" type="submit" class="pill-btn pill-btn-blue">Add Equipment Item</button>
+                  <button id="equip-cancel-edit-btn" type="button" class="pill-btn pill-btn-outline-dark" hidden>Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
 
-  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
-    <div class="dialog-header">
+  <!-- Sign-In Modal -->
+  <dialog id="auth-dialog" class="modal-dialog" aria-labelledby="auth-dialog-title">
+    <div class="modal-header">
       <div>
-        <span id="detail-category" class="badge badge-category">Category</span>
+        <p class="modal-kicker">LabGear Session</p>
+        <h2 id="auth-dialog-title">Sign in to LabGear</h2>
+      </div>
+      <button id="auth-close-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm" aria-label="Close sign-in modal">Close</button>
+    </div>
+
+    <form id="login-form" class="modal-body" novalidate>
+      <div class="form-field">
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" type="text" autocomplete="username" placeholder="tech.ahmed or student.ramy" required>
+      </div>
+
+      <div class="form-field">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+      </div>
+
+      <p id="auth-error" role="alert" class="notice notice-error" hidden></p>
+
+      <div class="demo-fill-row">
+        <span>Sandbox accounts:</span>
+        <button id="fill-staff-btn" type="button" class="text-action-btn">Staff (tech.ahmed)</button>
+        <button id="fill-student-btn" type="button" class="text-action-btn">Student (student.ramy)</button>
+      </div>
+
+      <div class="modal-footer">
+        <button id="login-submit-btn" type="submit" class="pill-btn pill-btn-blue">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Equipment Detail Inspection Modal -->
+  <dialog id="detail-dialog" class="modal-dialog" aria-labelledby="detail-title">
+    <div class="modal-header">
+      <div>
+        <span id="detail-category" class="modal-kicker">Category</span>
         <h2 id="detail-title">Equipment Title</h2>
       </div>
-      <button id="detail-close-btn" type="button" class="btn btn-secondary btn-sm" aria-label="Close inspection dialog">Close</button>
+      <button id="detail-close-btn" type="button" class="pill-btn pill-btn-outline-dark pill-btn-sm" aria-label="Close inspection dialog">Close</button>
     </div>
-    <div class="dialog-body">
+    <div class="modal-body">
       <dl class="detail-meta">
         <div>
           <dt>Asset Code</dt>
@@ -350,15 +449,35 @@
         <p id="detail-specs">—</p>
       </div>
     </div>
-    <div class="dialog-actions">
-      <button id="detail-borrow-btn" type="button" class="btn btn-primary">Borrow This Kit (J2)</button>
+    <div class="modal-footer">
+      <button id="detail-borrow-btn" type="button" class="pill-btn pill-btn-blue">Reserve This Kit</button>
     </div>
   </dialog>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>LabGear Hub</strong> · CSE362c / CSE5531 Web Design Concepts (Fall 2026) · MSA University</p>
-      <p>Lecture Group B: Ramy Emad Adel (241897) &amp; Youssef Basem Badie (240919) · <a href="https://github.com/Ramyprojs/LabGear" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-square brand-square-footer" aria-hidden="true">Lg</span>
+          <strong>LabGear</strong>
+        </div>
+        <p class="footer-note">University Engineering Lab Equipment Lending &amp; Inventory ServiceHub · Faculty of Engineering, MSA University.</p>
+      </div>
+      <div>
+        <h3>Laboratories</h3>
+        <ul>
+          <li>Lab B204 / B205 — Embedded &amp; FPGA</li>
+          <li>Lab A102 / A104 — Analog &amp; Test Instruments</li>
+          <li>Lab C301 — Cisco &amp; MikroTik Networking</li>
+          <li>Lab D110 — Robotics &amp; Edge AI</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Course &amp; Team</h3>
+        <p>CSE362c / CSE5531 · Fall 2026 · Lecture Group B</p>
+        <p>Ramy Emad Adel (241897) &amp; Youssef Basem Badie (240919)</p>
+        <p><a href="https://github.com/Ramyprojs/LabGear" target="_blank" rel="noopener noreferrer">github.com/Ramyprojs/LabGear</a></p>
+      </div>
     </div>
   </footer>
 

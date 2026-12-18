@@ -651,13 +651,14 @@ def build_report():
         'All three user journeys were executed against a freshly seeded server at http://127.0.0.1:3000 in Chromium with zero '
         'console errors. At 375x812 mobile width, documentElement.scrollWidth equaled 375px (zero horizontal overflow).'
     )
-    add_figure(doc, UI_DIR / '01-j1-desktop-initial.png', 5.8, 'Figure 4: J1 Desktop initial load (1440x900) showing 10 equipment cards, 57 total available units, and 2 pending requests.')
-    add_figure(doc, UI_DIR / '02-j1-filtered-esp32.png', 5.8, 'Figure 5: J1 Filtered catalog (q="ESP32", Category="Embedded Systems", "In Stock Only" checked) isolating EMB-101.')
+    add_figure(doc, UI_DIR / '01-j1-desktop-initial.png', 5.8, 'Figure 4: Editorial landing hero and dual-tier sticky navigation bar (1440x900) with live lab telemetry and quick search.')
+    add_figure(doc, UI_DIR / '02-j1-filtered-esp32.png', 5.8, 'Figure 5: J1 Filtered catalog (q="ESP32", "In Stock Only" checked) rendering flat cards with live stock and on-loan badges.')
     add_figure(doc, UI_DIR / '03-j1-detail-modal.png', 5.4, 'Figure 6: J1 Accessible native <dialog> equipment detail inspection view.')
     add_figure(doc, UI_DIR / '04-j1-empty-state.png', 5.6, 'Figure 7: J1 Controlled zero-match empty state when searching "QuantumLaser999" with instant reset action.')
-    add_figure(doc, UI_DIR / '05-mobile-responsive.png', 2.8, 'Figure 8: Responsive mobile layout (375x812) stacking header, auth panel, and summary cards with zero overflow.')
-    add_figure(doc, UI_DIR / '06-j2-loan-submitted.png', 5.8, 'Figure 9: J2 Validated loan submission displaying confirmation banner with assigned Loan ID #6 and status Pending.')
-    add_figure(doc, UI_DIR / '07-j3-staff-checkout.png', 5.8, 'Figure 10: J3 Staff review signed in as tech.ahmed confirming Loan #6 Checked Out with ESP32 available stock decremented to 8.')
+    add_figure(doc, UI_DIR / '05-mobile-responsive.png', 2.8, 'Figure 8: Responsive mobile layout (375x812) stacking navigation, hero, and studio tiles with zero horizontal overflow.')
+    add_figure(doc, UI_DIR / '06-j2-loan-submitted.png', 5.8, 'Figure 9: J2 Asymmetric two-column equipment reservation band with borrowing policy summary and labeled loan form.')
+    add_figure(doc, UI_DIR / '08-student-active-loans.png', 5.8, 'Figure 10: Borrower Active & My Loans tracker signed in as student.ramy (241897) showing Loan #6 Checked Out.')
+    add_figure(doc, UI_DIR / '07-j3-staff-checkout.png', 5.8, 'Figure 11: J3 Lab Technician Workspace signed in as tech.ahmed with status filtering and atomic checkout/return controls.')
 
     add_heading(doc, '9.2 Captured HTTP Traces and Database Before/After Evidence', level=2)
     j1_item = j1_trace['response']['body']['items'][0]
@@ -696,7 +697,7 @@ def build_report():
         doc,
         ['Verification Category', 'Scope Tested', 'Observed Result'],
         [
-            ['Automated Suite (npm test)', '13 tests across rules, REST API, security, restart persistence, and last-unit concurrency', '13 passed, 0 failed (465 ms)'],
+            ['Automated Suite (npm test)', '14 tests across rules, tracker state, REST API, security, restart persistence, and last-unit concurrency', '14 passed, 0 failed'],
             ['Authentication & RBAC', 'Anonymous PATCH/DELETE vs student.ramy PATCH/DELETE vs tech.ahmed + CSRF', f"Anonymous: HTTP {sec_checks['anonymousPatch']['status']}; Student: HTTP {sec_checks['studentRolePatch']['status']}; Missing CSRF: HTTP {sec_checks['staffMissingCsrfPatch']['status']}"],
             ['Process Restart Persistence', 'Create Loan #6 -> SIGTERM server -> inspect SQLite on disk -> start fresh server process', f"Before restart: {restart_proof['beforeRestartCount']} loans; After restart: {restart_proof['afterRestartCount']} loans; Loan #{restart_proof['createdLoanId']} intact"],
             ['Last-Unit Contention', 'Two simultaneous Promise.all PATCH checkouts on 1-unit equipment', 'Exactly one 200 OK and one 409 Conflict; final available_stock = 0'],

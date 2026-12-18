@@ -25,7 +25,8 @@ import { state } from './state.js';
 
 function showBanner(elementId, kindClass, message) {
   const box = document.getElementById(elementId);
-  box.className = `banner ${kindClass}`;
+  const mappedClass = kindClass.replace(/^banner-/, 'notice-');
+  box.className = `notice ${mappedClass}`;
   box.textContent = message;
   box.hidden = false;
 }
@@ -43,11 +44,24 @@ function setDefaultReturnDate() {
   input.value = dt.toISOString().slice(0, 10);
 }
 
+function syncCategoryPills() {
+  document.querySelectorAll('.cat-pill').forEach((btn) => {
+    const active = (btn.dataset.category || '') === state.filters.category;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
 function syncTrackerControls() {
   const modeSelect = document.getElementById('tracker-view-mode');
   const sidInput = document.getElementById('tracker-student-id');
   if (modeSelect) modeSelect.value = state.tracker.mode;
   if (sidInput) sidInput.value = state.tracker.studentId;
+  document.querySelectorAll('.mode-pill').forEach((btn) => {
+    const active = btn.dataset.mode === state.tracker.mode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
 }
 
 function applyAuthenticatedStudentDefaults(user) {
@@ -108,7 +122,7 @@ const catalogHandlers = {
       renderDetailDialog(data.item);
       document.getElementById('detail-dialog').showModal();
     } catch (err) {
-      showBanner('staff-feedback', 'banner-error', err.message);
+      showBanner('staff-feedback', 'notice-error', err.message);
     }
   },
 
@@ -138,10 +152,10 @@ const catalogHandlers = {
     hideBanner('inventory-crud-feedback');
     try {
       await deleteEquipment(item.id, state.csrfToken);
-      showBanner('inventory-crud-feedback', 'banner-success', `Deleted equipment "${item.name}".`);
+      showBanner('inventory-crud-feedback', 'notice-success', `Deleted equipment "${item.name}".`);
       await loadAllData();
     } catch (err) {
-      showBanner('inventory-crud-feedback', 'banner-error', err.message);
+      showBanner('inventory-crud-feedback', 'notice-error', err.message);
     }
   },
 };
@@ -153,12 +167,12 @@ const loanHandlers = {
       const res = await updateLoanStatus(loanId, nextStatus, staffNote, state.csrfToken);
       showBanner(
         'staff-feedback',
-        'banner-success',
+        'notice-success',
         `Loan #${res.loan.id} updated to "${res.loan.status}". Available stock for ${res.equipment.name}: ${res.equipment.availableStock}.`
       );
       await loadAllData();
     } catch (err) {
-      showBanner('staff-feedback', 'banner-error', err.message);
+      showBanner('staff-feedback', 'notice-error', err.message);
     }
   },
 
@@ -166,10 +180,10 @@ const loanHandlers = {
     hideBanner('staff-feedback');
     try {
       await deleteLoan(loanId, state.csrfToken);
-      showBanner('staff-feedback', 'banner-success', `Loan #${loanId} deleted.`);
+      showBanner('staff-feedback', 'notice-success', `Loan #${loanId} deleted.`);
       await loadAllData();
     } catch (err) {
-      showBanner('staff-feedback', 'banner-error', err.message);
+      showBanner('staff-feedback', 'notice-error', err.message);
     }
   },
 };
@@ -182,7 +196,17 @@ function resetEquipmentForm() {
 }
 
 function wireEvents() {
-  // Auth events
+  // Auth modal open/close
+  const authDialog = document.getElementById('auth-dialog');
+  const openAuthModal = () => {
+    document.getElementById('auth-error').hidden = true;
+    authDialog.showModal();
+  };
+
+  document.getElementById('open-auth-btn')?.addEventListener('click', openAuthModal);
+  document.getElementById('staff-open-auth-btn')?.addEventListener('click', openAuthModal);
+  document.getElementById('auth-close-btn')?.addEventListener('click', () => authDialog.close());
+
   document.getElementById('fill-staff-btn').addEventListener('click', () => {
     document.getElementById('login-username').value = 'tech.ahmed';
     document.getElementById('login-password').value = 'LabStaff2026!';
@@ -209,6 +233,7 @@ function wireEvents() {
       renderCatalog(state, catalogHandlers);
       renderLoanTracker(state);
       renderLoans(state, loanHandlers);
+      if (authDialog.open) authDialog.close();
     } catch (err) {
       errEl.textContent = err.message;
       errEl.hidden = false;
@@ -230,14 +255,38 @@ function wireEvents() {
     }
   });
 
+  // Hero quick-search bar synced to catalog filter
+  document.getElementById('hero-search-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const heroVal = document.getElementById('hero-search-input').value.trim();
+    state.filters.q = heroVal;
+    document.getElementById('filter-q').value = heroVal;
+    refreshCatalogOnly();
+    document.getElementById('section-catalog').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Category pill buttons synced with <select id="filter-category">
+  document.querySelectorAll('.cat-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.category || '';
+      state.filters.category = cat;
+      document.getElementById('filter-category').value = cat;
+      syncCategoryPills();
+      refreshCatalogOnly();
+    });
+  });
+
   // J1 Filter events
   document.getElementById('filter-q').addEventListener('input', (event) => {
     state.filters.q = event.target.value;
+    const heroInput = document.getElementById('hero-search-input');
+    if (heroInput) heroInput.value = event.target.value;
     refreshCatalogOnly();
   });
 
   document.getElementById('filter-category').addEventListener('change', (event) => {
     state.filters.category = event.target.value;
+    syncCategoryPills();
     refreshCatalogOnly();
   });
 
@@ -249,8 +298,11 @@ function wireEvents() {
   const resetCatalogFilters = () => {
     state.filters = { q: '', category: '', inStock: false };
     document.getElementById('filter-q').value = '';
+    const heroInput = document.getElementById('hero-search-input');
+    if (heroInput) heroInput.value = '';
     document.getElementById('filter-category').value = '';
     document.getElementById('filter-instock').checked = false;
+    syncCategoryPills();
     refreshCatalogOnly();
   };
 
@@ -294,7 +346,7 @@ function wireEvents() {
       const loan = res.loan;
       showBanner(
         'loan-confirmation',
-        'banner-success',
+        'notice-success',
         `Loan Request Confirmed — Assigned Loan ID #${loan.id} | Status: ${loan.status} | Item: ${loan.equipmentName} (×${loan.requestedQuantity}) | Expected Return: ${loan.expectedReturnDate}`
       );
       state.tracker.mode = 'mine';
@@ -302,26 +354,36 @@ function wireEvents() {
       syncTrackerControls();
       document.getElementById('loan-form').reset();
       setDefaultReturnDate();
+      applyAuthenticatedStudentDefaults(state.user);
       await loadAllData();
     } catch (err) {
       const details = Array.isArray(err.details) && err.details.length > 0
         ? ` ${err.details.map((d) => d.message || d).join(' ')}`
         : '';
-      showBanner('loan-error', 'banner-error', `${err.message}${details}`);
+      showBanner('loan-error', 'notice-error', `${err.message}${details}`);
     } finally {
       state.submittingLoan = false;
       submitBtn.disabled = false;
     }
   });
 
-  // Tracker controls
+  // Tracker controls + mode pills
   const trackerMode = document.getElementById('tracker-view-mode');
   const trackerSid = document.getElementById('tracker-student-id');
   const trackerClear = document.getElementById('tracker-clear-btn');
 
+  document.querySelectorAll('.mode-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tracker.mode = btn.dataset.mode || 'checked-out';
+      syncTrackerControls();
+      renderLoanTracker(state);
+    });
+  });
+
   if (trackerMode) {
     trackerMode.addEventListener('change', (event) => {
       state.tracker.mode = event.target.value;
+      syncTrackerControls();
       renderLoanTracker(state);
     });
   }
@@ -377,21 +439,23 @@ function wireEvents() {
     try {
       if (editId) {
         const res = await updateEquipment(editId, payload, state.csrfToken);
-        showBanner('inventory-crud-feedback', 'banner-success', `Updated "${res.item.name}" successfully.`);
+        showBanner('inventory-crud-feedback', 'notice-success', `Updated "${res.item.name}" successfully.`);
       } else {
         const res = await createEquipment(payload, state.csrfToken);
-        showBanner('inventory-crud-feedback', 'banner-success', `Created "${res.item.name}" (Code: ${res.item.code}).`);
+        showBanner('inventory-crud-feedback', 'notice-success', `Created "${res.item.name}" (Code: ${res.item.code}).`);
       }
       resetEquipmentForm();
       await loadAllData();
     } catch (err) {
-      showBanner('inventory-crud-feedback', 'banner-error', err.message);
+      showBanner('inventory-crud-feedback', 'notice-error', err.message);
     }
   });
 }
 
 async function init() {
   setDefaultReturnDate();
+  syncCategoryPills();
+  syncTrackerControls();
   wireEvents();
 
   try {
